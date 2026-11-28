@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUNCH MY CARTOON — TOON TAMASHA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/avatar.css" />
+  <link rel="stylesheet" href="/css/punch.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/icons/favicon.svg" alt="Toon Tamasha Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">TOON TAMASHA</span>
+          <span class="brand-sub">Slapstick Boxing Arcade • Fictional Comedy</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills">
+        <a href="/" class="nav-pill" data-page="home">🎨 Studio</a>
+        <a href="/dance.html" class="nav-pill nav-dance" data-page="dance">💃 Dance</a>
+        <a href="/sing.html" class="nav-pill nav-sing" data-page="sing">🎤 Sing</a>
+        <a href="/punch.html" class="nav-pill nav-punch active" data-page="punch">🥊 Punch</a>
+        <a href="/cricket.html" class="nav-pill nav-cricket" data-page="cricket">🏏 Cricket</a>
+        <a href="/superhero.html" class="nav-pill nav-superhero" data-page="superhero">🦸 Hero</a>
+        <a href="/slap.html" class="nav-pill nav-slap" data-page="slap">👋 Slap Envy</a>
+      </nav>
+
+      <div class="nav-pills">
+        <div id="sessionAvatarChip" class="session-chip hidden">
+          <img id="sessionAvatarThumb" class="session-thumb" src="/assets/icons/favicon.svg" alt="Active Star" />
+          <span id="sessionAvatarLabel">Active Star</span>
+        </div>
+        <button id="globalClearDataBtn" type="button" class="btn btn-sm btn-ghost">🧹 Clear My Photo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="noAvatarBanner" class="no-avatar-banner hidden">
+      <div>
+        <strong>👋 No uploaded cartoon photo found in this session!</strong>
+        <div style="font-size:0.9rem; color:var(--text-muted);">Upload your photo on the Studio homepage or load the built-in Demo Star right here.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/" class="btn btn-sm btn-primary">Upload Photo</a>
+        <button id="quickLoadDemoBtn" type="button" class="btn btn-sm btn-cyan">Load Demo Star</button>
+      </div>
+    </div>
+
+    <div class="punch-layout">
+      <!-- Left: Virtual Boxing Ring + Export -->
+      <div>
+        <div class="stage-shell punch-arena-wrap">
+          <canvas id="punchStageCanvas" class="stage-canvas" width="720" height="540" title="Click anywhere on your cartoon to punch!"></canvas>
+          <div class="stage-overlay-top">
+            <span id="stageStateBadge" class="state-pill">STATE: IDLE</span>
+            <span class="badge badge-purple">🥊 Click Character or Press J / K / L / Space!</span>
+          </div>
+        </div>
+
+        <div class="export-card">
+          <h3 style="margin:0 0 8px; font-family:var(--font-display);">🎥 Record &amp; Export Comedy Reel</h3>
+          <p id="exportSupportNote" style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">
+            Record your slapstick arcade combos and cartoon sound effects to WebM locally.
+          </p>
+          <div class="export-controls">
+            <button id="exportStartBtn" type="button" class="btn btn-pink">⏺ Start Recording</button>
+            <button id="exportStopBtn" type="button" class="btn btn-ghost" disabled>⏹ Stop Recording</button>
+            <span id="exportStatus" class="rec-indicator hidden"></span>
+          </div>
+          <div id="exportPreviewBox" class="export-preview-box hidden">
+            <video id="exportPreviewVideo" class="export-preview-video" controls playsinline></video>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="exportReplayBtn" type="button" class="btn btn-sm btn-cyan">🔁 Replay Clip</button>
+              <button id="exportDownloadBtn" type="button" class="btn btn-sm btn-primary" disabled>⬇️ Download WebM</button>
+              <button id="exportMp4Btn" type="button" class="btn btn-sm btn-purple hidden" disabled>Download MP4 (FFmpeg)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Scoreboard & Slapstick Move Pad -->
+      <div class="comic-card">
+        <h2 class="section-heading">🥊 Punch My Cartoon Arena</h2>
+        <p class="section-lead">"Meet your cartoon's worst workout!" — Pure goofy slapstick physics and soft padded mat bounces.</p>
+
+        <div class="scoreboard-grid">
+          <div class="score-tile">
+            <div class="score-tile-label">Hits</div>
+            <div id="punchHitCount" class="score-tile-value">0</div>
+          </div>
+          <div class="score-tile">
+            <div class="score-tile-label">Combo</div>
+            <div id="punchComboCount" class="score-tile-value">0x</div>
+          </div>
+          <div class="score-tile">
+            <div class="score-tile-label">High Score</div>
+            <div id="punchHighScore" class="score-tile-value">0</div>
+          </div>
+        </div>
+
+        <div id="punchReactionBanner" class="reaction-banner">
+          Tap the cartoon character, click a move, or press J / K / L / Space!
+        </div>
+
+        <div class="punch-moves-grid">
+          <button type="button" class="btn btn-orange punch-move-btn" data-move="jab">
+            <span>👊 Boop Jab <kbd>J</kbd></span>
+            <small>Head wobble &amp; BONK!</small>
+          </button>
+          <button type="button" class="btn btn-pink punch-move-btn" data-move="hook">
+            <span>🌀 Spin Hook <kbd>K</kbd></span>
+            <small>Squash, stretch &amp; WHACK!</small>
+          </button>
+          <button type="button" class="btn btn-cyan punch-move-btn" data-move="uppercut">
+            <span>🚀 Boing Uppercut <kbd>L</kbd></span>
+            <small>Spring launch &amp; BOING!</small>
+          </button>
+          <button type="button" class="btn btn-primary punch-move-btn" data-move="knockdown">
+            <span>⭐ Soft Mat Splat <kbd>Space</kbd></span>
+            <small>Tumble, dizzy stars &amp; bounce up!</small>
+          </button>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+          <button id="punchReplayBtn" type="button" class="btn btn-purple">🔁 Replay Combo</button>
+          <button id="punchResetBtn" type="button" class="btn btn-danger">🔄 Reset Score</button>
+          <button id="punchMuteBtn" type="button" class="btn btn-sm btn-ghost">🔊 Mute SFX</button>
+        </div>
+
+        <div class="safe-fun-note">
+          🎈 <strong>100% Fictional Cartoon Comedy:</strong> Non-graphic foam-glove boops, dizzy stars, and bouncy padded mats — nobody ever gets hurt!
+        </div>
+
+        <div style="margin-top:18px; padding-top:14px; border-top:2px dashed rgba(255,255,255,0.2); display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/dance.html" class="btn btn-sm btn-orange">💃 Switch to Dance</a>
+          <a href="/sing.html" class="btn btn-sm btn-cyan">🎤 Switch to Sing</a>
+          <a href="/" class="btn btn-sm btn-ghost">🎨 Edit Character</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/punch-controller.js"></script>
+</body>
+</html>

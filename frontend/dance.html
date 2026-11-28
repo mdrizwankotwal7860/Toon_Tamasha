@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAKE ME DANCE — TOON TAMASHA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/avatar.css" />
+  <link rel="stylesheet" href="/css/dance.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/icons/favicon.svg" alt="Toon Tamasha Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">TOON TAMASHA</span>
+          <span class="brand-sub">Dance Studio • Personalized Cartoon Dance Animation</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills">
+        <a href="/" class="nav-pill" data-page="home">🎨 Studio</a>
+        <a href="/dance.html" class="nav-pill nav-dance active" data-page="dance">💃 Dance</a>
+        <a href="/sing.html" class="nav-pill nav-sing" data-page="sing">🎤 Sing</a>
+        <a href="/punch.html" class="nav-pill nav-punch" data-page="punch">🥊 Punch</a>
+        <a href="/cricket.html" class="nav-pill nav-cricket" data-page="cricket">🏏 Cricket</a>
+        <a href="/superhero.html" class="nav-pill nav-superhero" data-page="superhero">🦸 Hero</a>
+        <a href="/slap.html" class="nav-pill nav-slap" data-page="slap">👋 Slap Envy</a>
+      </nav>
+
+      <div class="nav-pills">
+        <div id="sessionAvatarChip" class="session-chip hidden">
+          <img id="sessionAvatarThumb" class="session-thumb" src="/assets/icons/favicon.svg" alt="Active Star" />
+          <span id="sessionAvatarLabel">Active Star</span>
+        </div>
+        <button id="globalClearDataBtn" type="button" class="btn btn-sm btn-ghost">🧹 Clear My Photo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="noAvatarBanner" class="no-avatar-banner hidden">
+      <div>
+        <strong>👋 No uploaded cartoon photo found in this session!</strong>
+        <div style="font-size:0.9rem; color:var(--text-muted);">Upload your photo on the Studio homepage or load the built-in Demo Star right here.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/" class="btn btn-sm btn-primary">Upload Photo</a>
+        <button id="quickLoadDemoBtn" type="button" class="btn btn-sm btn-cyan">Load Demo Star</button>
+      </div>
+    </div>
+
+    <div class="dance-layout">
+      <!-- Left: Dance Stage Canvas + Export -->
+      <div>
+        <div class="stage-shell">
+          <canvas id="danceStageCanvas" class="stage-canvas" width="720" height="540"></canvas>
+          <div class="stage-overlay-top">
+            <span id="stageStateBadge" class="state-pill">STATE: IDLE</span>
+            <span class="badge badge-orange">💃 Personalized Dance Animation</span>
+          </div>
+        </div>
+
+        <div id="danceCaptionBanner" class="dance-caption-banner">
+          Let's see if your cartoon has rhythm! Pick a dance style!
+        </div>
+
+        <!-- Video Export Card -->
+        <div class="export-card">
+          <h3 style="margin:0 0 8px; font-family:var(--font-display);">🎥 Record &amp; Export Performance</h3>
+          <p id="exportSupportNote" style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">
+            Captures live Canvas animation + dance music locally via MediaRecorder API (zero paid APIs).
+          </p>
+          <div class="export-controls">
+            <button id="exportStartBtn" type="button" class="btn btn-pink">⏺ Start Recording</button>
+            <button id="exportStopBtn" type="button" class="btn btn-ghost" disabled>⏹ Stop Recording</button>
+            <span id="exportStatus" class="rec-indicator hidden"></span>
+          </div>
+          <div id="exportPreviewBox" class="export-preview-box hidden">
+            <video id="exportPreviewVideo" class="export-preview-video" controls playsinline></video>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="exportReplayBtn" type="button" class="btn btn-sm btn-cyan">🔁 Replay Clip</button>
+              <button id="exportDownloadBtn" type="button" class="btn btn-sm btn-primary" disabled>⬇️ Download WebM</button>
+              <button id="exportMp4Btn" type="button" class="btn btn-sm btn-purple hidden" disabled>Download MP4 (FFmpeg)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Dance Selector & Music Controls -->
+      <div class="comic-card">
+        <h2 class="section-heading">🕺 Choose Dance Style</h2>
+        <p class="section-lead">"Let's see if your cartoon has rhythm!" — 6 original choreographed grooves with real local audio.</p>
+
+        <div id="danceStylesGrid" class="dance-styles-grid"></div>
+
+        <h3 style="margin:12px 0 8px; font-family:var(--font-display);">🎵 Stage Playback Controls</h3>
+        <div class="transport-bar">
+          <button id="dancePlayBtn" type="button" class="btn btn-primary">▶ Start Dance</button>
+          <button id="dancePauseBtn" type="button" class="btn btn-ghost" disabled>⏸ Pause</button>
+          <button id="danceResumeBtn" type="button" class="btn btn-cyan" disabled>⏯ Resume</button>
+          <button id="danceStopBtn" type="button" class="btn btn-danger" disabled>⏹ Stop</button>
+          <button id="danceReplayBtn" type="button" class="btn btn-orange">🔁 Replay</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div id="danceProgressBar" class="progress-fill"></div>
+        </div>
+        <div class="time-row">
+          <span id="danceTimeText">0.0s</span>
+          <span>Dance Duration: <strong id="danceDurationText">16.0s</strong></span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; margin-top:16px; flex-wrap:wrap;">
+          <button id="danceMuteBtn" type="button" class="btn btn-sm btn-ghost">🔊 Mute</button>
+          <label style="flex:1; display:flex; align-items:center; gap:10px; font-size:0.86rem; font-weight:700;">
+            Volume
+            <input id="danceVolumeSlider" type="range" min="0" max="100" value="88" style="flex:1; accent-color:var(--yellow);" />
+          </label>
+        </div>
+
+        <div style="margin-top:20px; padding-top:14px; border-top:2px dashed rgba(255,255,255,0.2); display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/sing.html" class="btn btn-sm btn-cyan">🎤 Switch to Sing</a>
+          <a href="/punch.html" class="btn btn-sm btn-pink">🥊 Switch to Punch</a>
+          <a href="/" class="btn btn-sm btn-ghost">🎨 Edit Character</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/dance-controller.js"></script>
+</body>
+</html>

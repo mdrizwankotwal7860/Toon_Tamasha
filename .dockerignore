@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env
+backend/tmp/
+node_modules/
+*.log
+*.webm
+*.mp4

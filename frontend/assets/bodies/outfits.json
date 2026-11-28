@@ -1,0 +1,40 @@
+{
+  "outfits": [
+    {
+      "id": "arcade",
+      "name": "Arcade Hero Jacket",
+      "primary": "#7c3aed",
+      "secondary": "#facc15",
+      "accent": "#22d3ee",
+      "pants": "#1e293b",
+      "shoes": "#f97316"
+    },
+    {
+      "id": "bhangra",
+      "name": "Desi Bhangra Kurta",
+      "primary": "#f97316",
+      "secondary": "#facc15",
+      "accent": "#ec4899",
+      "pants": "#fef3c7",
+      "shoes": "#b45309"
+    },
+    {
+      "id": "disco",
+      "name": "Neon Disco Suit",
+      "primary": "#06b6d4",
+      "secondary": "#a855f7",
+      "accent": "#fde047",
+      "pants": "#1e1b4b",
+      "shoes": "#ffffff"
+    },
+    {
+      "id": "boxer",
+      "name": "Slapstick Boxer Kit",
+      "primary": "#ef4444",
+      "secondary": "#fde047",
+      "accent": "#38bdf8",
+      "pants": "#2563eb",
+      "shoes": "#ef4444"
+    }
+  ]
+}

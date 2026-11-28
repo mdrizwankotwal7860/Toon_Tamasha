@@ -1,0 +1,14 @@
+.venv/
+venv/
+backend/
+tests/
+__pycache__/
+.pytest_cache/
+.git/
+.env
+.env.*
+node_modules/
+*.log
+*.webm
+*.mp4
+prd.txt

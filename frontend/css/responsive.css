@@ -1,0 +1,41 @@
+/* TOON TAMASHA - Responsive Breakpoints */
+
+@media (max-width: 980px) {
+  .hero-grid,
+  .studio-grid,
+  .dance-layout,
+  .sing-layout,
+  .punch-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .activities-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner {
+    justify-content: center;
+  }
+
+  .controls-grid,
+  .dance-styles-grid,
+  .punch-moves-grid,
+  .scoreboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .style-pills {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .btn-lg {
+    width: 100%;
+  }
+}

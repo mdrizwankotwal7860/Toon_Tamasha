@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ttGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#ttGrad)" stroke="#170e2e" stroke-width="4"/>
+  <circle cx="24" cy="26" r="5" fill="#fff" stroke="#170e2e" stroke-width="2.5"/>
+  <circle cx="40" cy="26" r="5" fill="#fff" stroke="#170e2e" stroke-width="2.5"/>
+  <circle cx="25" cy="26" r="2.2" fill="#170e2e"/>
+  <circle cx="41" cy="26" r="2.2" fill="#170e2e"/>
+  <path d="M20 39 Q32 50 44 39" stroke="#170e2e" stroke-width="4" stroke-linecap="round" fill="#ff5277"/>
+  <path d="M12 14 L18 8 L22 15" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 14 L46 8 L42 15" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

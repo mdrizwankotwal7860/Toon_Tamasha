@@ -1,0 +1,100 @@
+{
+  "dances": [
+    {
+      "id": "bollywood",
+      "name": "Bollywood Blast",
+      "subtitle": "Thumka, shoulder pops & dramatic hero flair!",
+      "audio": "/assets/audio/dance/bollywood.wav",
+      "bpm": 128,
+      "durationSec": 16,
+      "stageTheme": "bollywood",
+      "defaultOutfit": "bhangra",
+      "captions": [
+        "Hero entry mode: ACTIVATED!",
+        "Look at those filmy shoulder pops!",
+        "100% pure local OpenCV star power!",
+        "Even the spotlight wants an autograph!"
+      ]
+    },
+    {
+      "id": "bhangra",
+      "name": "Bhangra Dhamaka",
+      "subtitle": "High-knee dhol bounce & celebratory arm pumps!",
+      "audio": "/assets/audio/dance/bhangra.wav",
+      "bpm": 136,
+      "durationSec": 16,
+      "stageTheme": "bhangra",
+      "defaultOutfit": "bhangra",
+      "captions": [
+        "Balle Balle! Dhol beat dropped!",
+        "Shoulders up, worries down!",
+        "Pure Punjab arcade energy!",
+        "Chak de phatte, cartoon style!"
+      ]
+    },
+    {
+      "id": "robot",
+      "name": "Cyber Robot",
+      "subtitle": "Quantized 90-degree servo locks & electro pops!",
+      "audio": "/assets/audio/dance/robot.wav",
+      "bpm": 118,
+      "durationSec": 16,
+      "stageTheme": "robot",
+      "defaultOutfit": "arcade",
+      "captions": [
+        "BEEP BOOP: Rhythm module 9000 online!",
+        "Smoothness? Denied. Precision? 100%!",
+        "Executing funky_servo_groove.exe...",
+        "Zero paid AI, 100% funky math!"
+      ]
+    },
+    {
+      "id": "disco",
+      "name": "Retro Disco",
+      "subtitle": "Saturday night finger points & groovy hip swings!",
+      "audio": "/assets/audio/dance/disco.wav",
+      "bpm": 122,
+      "durationSec": 16,
+      "stageTheme": "disco",
+      "defaultOutfit": "disco",
+      "captions": [
+        "Disco ball spinning at max RPM!",
+        "Point up, point down, own the floor!",
+        "1979 called—your cartoon stole the show!",
+        "Stayin' animated, stayin' funky!"
+      ]
+    },
+    {
+      "id": "funny",
+      "name": "Noodle Madness",
+      "subtitle": "Wobbly jelly limbs, silly hops & goofball spins!",
+      "audio": "/assets/audio/dance/funny.wav",
+      "bpm": 130,
+      "durationSec": 16,
+      "stageTheme": "funny",
+      "defaultOutfit": "arcade",
+      "captions": [
+        "Physics left the chat!",
+        "Warning: Extreme goofy noodle arms!",
+        "Certified Tech Connect comedy move!",
+        "Wait... did the knees just do that?!"
+      ]
+    },
+    {
+      "id": "slowmotion",
+      "name": "Epic Slow-Motion",
+      "subtitle": "Dramatic cinema hair-flip & Matrix-style hero groove!",
+      "audio": "/assets/audio/dance/slowmotion.wav",
+      "bpm": 72,
+      "durationSec": 16,
+      "stageTheme": "slowmotion",
+      "defaultOutfit": "disco",
+      "captions": [
+        "Cue the invisible wind machine...",
+        "Everything looks heroic at 0.25x speed!",
+        "Dramatic zoom in 3... 2... 1...",
+        "Cinema legend in cartoon form!"
+      ]
+    }
+  ]
+}

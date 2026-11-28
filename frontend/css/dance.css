@@ -1,0 +1,95 @@
+/* TOON TAMASHA - Dance Studio Styles */
+
+.dance-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  padding: 20px 0 36px;
+  align-items: start;
+}
+
+.dance-caption-banner {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--ink);
+  background: linear-gradient(90deg, var(--yellow), var(--orange-bright));
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: center;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.dance-styles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dance-style-card {
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--ink);
+  background: var(--bg-surface);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.14s ease, background 0.15s ease;
+}
+
+.dance-style-card:hover {
+  transform: translateY(-2px);
+  background: #462a8f;
+}
+
+.dance-style-card.active {
+  background: linear-gradient(135deg, var(--orange), var(--yellow));
+  color: var(--ink);
+}
+
+.dance-style-card h4 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+
+.dance-style-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.transport-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.progress-wrap {
+  background: rgba(18, 8, 38, 0.7);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--yellow), var(--orange));
+  transition: width 0.1s linear;
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}

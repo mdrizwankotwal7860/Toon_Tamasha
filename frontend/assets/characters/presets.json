@@ -1,0 +1,15 @@
+{
+  "accessories": [
+    { "id": "none", "label": "Natural Crown-Free", "emoji": "😎" },
+    { "id": "spiky", "label": "Comic Spikes", "emoji": "⚡" },
+    { "id": "crown", "label": "Arcade Crown", "emoji": "👑" },
+    { "id": "headphones", "label": "DJ Headphones", "emoji": "🎧" },
+    { "id": "turban", "label": "Bhangra Pagdi", "emoji": "🪭" },
+    { "id": "headband", "label": "Boxer Headband", "emoji": "🥊" }
+  ],
+  "demoCharacter": {
+    "name": "Chintu Arcade Star",
+    "style": "comic",
+    "description": "Built-in starter cartoon hero for quick live demos when testing without a camera."
+  }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRICKET CHAMPION — TOON TAMASHA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/avatar.css" />
+  <link rel="stylesheet" href="/css/cricket.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/icons/favicon.svg" alt="Toon Tamasha Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">TOON TAMASHA</span>
+          <span class="brand-sub">Cricket League • Your Cartoon. Your Bat. Your Six!</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Arcade Activities">
+        <a href="/" class="nav-pill" data-page="home">🎨 Studio</a>
+        <a href="/dance.html" class="nav-pill nav-dance" data-page="dance">💃 Dance</a>
+        <a href="/sing.html" class="nav-pill nav-sing" data-page="sing">🎤 Sing</a>
+        <a href="/punch.html" class="nav-pill nav-punch" data-page="punch">🥊 Punch</a>
+        <a href="/cricket.html" class="nav-pill nav-cricket active" data-page="cricket">🏏 Cricket</a>
+        <a href="/superhero.html" class="nav-pill nav-superhero" data-page="superhero">🦸 Hero</a>
+        <a href="/slap.html" class="nav-pill nav-slap" data-page="slap">👋 Slap Envy</a>
+      </nav>
+
+      <div class="nav-pills">
+        <div id="sessionAvatarChip" class="session-chip hidden">
+          <img id="sessionAvatarThumb" class="session-thumb" src="/assets/icons/favicon.svg" alt="Active Star" />
+          <span id="sessionAvatarLabel">Active Star</span>
+        </div>
+        <button id="globalClearDataBtn" type="button" class="btn btn-sm btn-ghost">🧹 Clear My Photo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="noAvatarBanner" class="no-avatar-banner hidden">
+      <div>
+        <strong>👋 No uploaded cartoon photo found in this session!</strong>
+        <div style="font-size:0.9rem; color:var(--text-muted);">Upload your photo on the Studio homepage or load the built-in Demo Star right here.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/" class="btn btn-sm btn-primary">Upload Photo</a>
+        <button id="quickLoadDemoBtn" type="button" class="btn btn-sm btn-cyan">Load Demo Star</button>
+      </div>
+    </div>
+
+    <div class="cricket-layout">
+      <!-- Left: Cricket Stadium Canvas + Export -->
+      <div>
+        <div class="stage-shell cricket-stage-wrap">
+          <canvas id="cricketStageCanvas" class="stage-canvas" width="720" height="540" title="Click/Tap to bowl or swing the bat!"></canvas>
+          <div class="stage-overlay-top">
+            <span id="stageStateBadge" class="state-pill">STATE: IDLE</span>
+            <span id="cricketTimingBadge" class="badge badge-green">TIMING: READY</span>
+          </div>
+        </div>
+
+        <div class="export-card">
+          <h3 style="margin:0 0 8px; font-family:var(--font-display);">🎥 Record &amp; Export Cricket Highlights</h3>
+          <p id="exportSupportNote" style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">
+            Record your sixes, helicopter shots, and celebrations locally via Canvas captureStream().
+          </p>
+          <div class="export-controls">
+            <button id="exportStartBtn" type="button" class="btn btn-pink">⏺ Start Recording</button>
+            <button id="exportStopBtn" type="button" class="btn btn-ghost" disabled>⏹ Stop Recording</button>
+            <span id="exportStatus" class="rec-indicator hidden"></span>
+          </div>
+          <div id="exportPreviewBox" class="export-preview-box hidden">
+            <video id="exportPreviewVideo" class="export-preview-video" controls playsinline></video>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="exportReplayBtn" type="button" class="btn btn-sm btn-cyan">🔁 Replay Clip</button>
+              <button id="exportDownloadBtn" type="button" class="btn btn-sm btn-primary" disabled>⬇️ Download WebM</button>
+              <button id="exportMp4Btn" type="button" class="btn btn-sm btn-purple hidden" disabled>Download MP4 (FFmpeg)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Scoreboard, Shot Selection & Timing Controls -->
+      <div class="comic-card">
+        <h2 class="section-heading">🏏 Toon Tamasha Cricket League</h2>
+        <p class="section-lead">"Your Cartoon. Your Bat. Your Six!" — Click/Tap or press <kbd>Space</kbd> when the ball hits the glowing timing ring!</p>
+
+        <div class="cricket-scoreboard">
+          <div class="cricket-stat">
+            <div class="cricket-stat-label">Score</div>
+            <div id="cricketTeamScore" class="cricket-stat-value">0/0</div>
+          </div>
+          <div class="cricket-stat">
+            <div class="cricket-stat-label">Overs</div>
+            <div id="cricketOvers" class="cricket-stat-value">0.0</div>
+          </div>
+          <div class="cricket-stat">
+            <div class="cricket-stat-label">4s / 6s</div>
+            <div class="cricket-stat-value"><span id="cricketFours">0</span>/<span id="cricketSixes">0</span></div>
+          </div>
+          <div class="cricket-stat">
+            <div class="cricket-stat-label">High Score</div>
+            <div id="cricketHighScore" class="cricket-stat-value">0</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+          <span>Balls Bowled: <strong id="cricketBalls">0</strong></span>
+          <span>Total Boundaries: <strong id="cricketBoundaries">0</strong></span>
+        </div>
+
+        <div class="cricket-feedback-box">
+          <div id="cricketOutcomeBanner" class="cricket-outcome-title">NEW MATCH!</div>
+          <div id="cricketReactionText" class="cricket-reaction-quote">Click 'Play Next Ball' or press Space to bat!</div>
+        </div>
+
+        <div class="cricket-action-row">
+          <button id="cricketBowlBtn" type="button" class="btn btn-primary">⚾ Play Next Ball</button>
+          <button id="cricketHitBtn" type="button" class="btn btn-green btn-lg" disabled>🏏 SWING BAT! (Space)</button>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button id="cricketPauseBtn" type="button" class="btn btn-sm btn-ghost" disabled>⏸ Pause</button>
+          <button id="cricketResumeBtn" type="button" class="btn btn-sm btn-cyan" disabled>⏯ Resume</button>
+          <button id="cricketReplayBtn" type="button" class="btn btn-sm btn-orange" disabled>🔁 Replay Shot</button>
+          <button id="cricketRestartBtn" type="button" class="btn btn-sm btn-danger">🔄 Restart Match</button>
+          <button id="cricketMuteBtn" type="button" class="btn btn-sm btn-ghost">🔊 Mute SFX</button>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:700; cursor:pointer;">
+            <input id="cricketAutoBowlToggle" type="checkbox" /> Auto-Bowl
+          </label>
+        </div>
+
+        <h3 style="margin:0 0 8px; font-family:var(--font-display);">🎯 Choose Batting Shot</h3>
+        <div id="cricketShotsGrid" class="shots-grid"></div>
+
+        <div class="kit-options-row">
+          <label style="display:flex; align-items:center; gap:6px;">
+            Jersey:
+            <input id="cricketJerseyColor" type="color" value="#1d4ed8" style="width:36px;height:28px;border:2px solid var(--ink);border-radius:6px;" />
+          </label>
+          <label style="display:flex; align-items:center; gap:6px;">
+            Headgear:
+            <select id="cricketHeadgearSelect" style="padding:5px 8px;border-radius:7px;border:2px solid var(--ink);background:var(--bg-surface);color:var(--text);font-weight:700;">
+              <option value="cricket_helmet">🪖 Cricket Helmet</option>
+              <option value="cricket_cap">🧢 Cricket Cap</option>
+              <option value="none">😎 Use Hero/Default</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/superhero.html" class="btn btn-sm btn-purple">🦸 Superhero Costumes</a>
+          <a href="/dance.html" class="btn btn-sm btn-orange">💃 Switch to Dance</a>
+          <a href="/sing.html" class="btn btn-sm btn-cyan">🎤 Switch to Sing</a>
+          <a href="/punch.html" class="btn btn-sm btn-pink">🥊 Switch to Punch</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/cricket-controller.js"></script>
+</body>
+</html>

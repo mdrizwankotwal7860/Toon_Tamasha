@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOON TAMASHA — Upload Your Face. Become the Star!</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+  <link rel="stylesheet" href="/css/avatar.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="promo-ticker">
+    <div class="promo-ticker-inner" id="promoMessageBanner">
+      🎪 Upload Your Face. Become the Star. Do Crazy Things! — 100% Free Local Cartoon Arcade!
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/icons/favicon.svg" alt="Toon Tamasha Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">TOON TAMASHA</span>
+          <span class="brand-sub">Your Face. Your Cartoon. Your Madness!</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Arcade Activities">
+        <a href="/" class="nav-pill active" data-page="home">🎨 Studio</a>
+        <a href="/dance.html" class="nav-pill nav-dance" data-page="dance">💃 Dance</a>
+        <a href="/sing.html" class="nav-pill nav-sing" data-page="sing">🎤 Sing</a>
+        <a href="/punch.html" class="nav-pill nav-punch" data-page="punch">🥊 Punch</a>
+        <a href="/cricket.html" class="nav-pill nav-cricket" data-page="cricket">🏏 Cricket</a>
+        <a href="/superhero.html" class="nav-pill nav-superhero" data-page="superhero">🦸 Hero</a>
+        <a href="/slap.html" class="nav-pill nav-slap" data-page="slap">👋 Slap Envy</a>
+      </nav>
+
+      <div class="nav-pills">
+        <div id="sessionAvatarChip" class="session-chip hidden">
+          <img id="sessionAvatarThumb" class="session-thumb" src="/assets/icons/favicon.svg" alt="Active Star" />
+          <span id="sessionAvatarLabel">Active Star</span>
+        </div>
+        <button id="globalClearDataBtn" type="button" class="btn btn-sm btn-ghost" title="Erase locally saved photo and recent creations">
+          🧹 Clear My Photo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="comic-card hero-card">
+          <span class="badge badge-yellow">⚡ Tech Connect Cartoon Arcade • Zero Paid APIs</span>
+          <h1 class="hero-title">
+            Upload Your Face.<br /><span>Become the Star.</span><br />Do Crazy Things!
+          </h1>
+          <p class="hero-tagline">"Your Face. Your Cartoon. Your Madness!"</p>
+          <p class="hero-sub">
+            Turn one front-facing photograph into a reusable personalized cartoon character using local
+            OpenCV computer vision — then send that exact same cartoon hero onto the Dance Floor,
+            Karaoke Stage, and Slapstick Boxing Ring!
+          </p>
+          <div class="hero-actions">
+            <a href="#uploadStudio" class="btn btn-primary btn-lg">📸 Upload &amp; Cartoonize</a>
+            <a href="#activitiesSection" class="btn btn-cyan">🎮 Jump to Activities</a>
+          </div>
+        </div>
+
+        <div class="hero-illustration">
+          <svg class="hero-svg" viewBox="0 0 360 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Funny Cartoon Star Hero">
+            <ellipse cx="180" cy="242" rx="115" ry="18" fill="#140928" fill-opacity="0.45"/>
+            <path d="M52 72 L70 36 L88 72 L124 88 L88 104 L70 140 L52 104 L16 88 Z" fill="#facc15" stroke="#140928" stroke-width="4"/>
+            <path d="M300 44 L310 22 L320 44 L342 54 L320 64 L310 86 L300 64 L278 54 Z" fill="#22d3ee" stroke="#140928" stroke-width="4"/>
+            <!-- Puppet Body -->
+            <rect x="135" y="138" width="90" height="80" rx="24" fill="#7c3aed" stroke="#140928" stroke-width="5"/>
+            <rect x="174" y="140" width="12" height="76" fill="#facc15"/>
+            <circle cx="180" cy="176" r="14" fill="#22d3ee" stroke="#140928" stroke-width="4"/>
+            <!-- Arms waving -->
+            <path d="M135 152 Q95 125 84 94" stroke="#f97316" stroke-width="18" stroke-linecap="round"/>
+            <path d="M135 152 Q95 125 84 94" stroke="#140928" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <circle cx="82" cy="88" r="14" fill="#fff" stroke="#140928" stroke-width="4"/>
+            <path d="M225 152 Q265 125 278 96" stroke="#f97316" stroke-width="18" stroke-linecap="round"/>
+            <circle cx="280" cy="90" r="14" fill="#fff" stroke="#140928" stroke-width="4"/>
+            <!-- Cartoon Head -->
+            <ellipse cx="180" cy="88" rx="48" ry="54" fill="#fde047" stroke="#140928" stroke-width="5"/>
+            <circle cx="162" cy="80" r="10" fill="#fff" stroke="#140928" stroke-width="3.5"/>
+            <circle cx="198" cy="80" r="10" fill="#fff" stroke="#140928" stroke-width="3.5"/>
+            <circle cx="164" cy="81" r="4.5" fill="#140928"/>
+            <circle cx="200" cy="81" r="4.5" fill="#140928"/>
+            <path d="M154 104 Q180 128 206 104 Z" fill="#ec4899" stroke="#140928" stroke-width="4"/>
+            <!-- Crown -->
+            <path d="M150 40 L146 14 L168 30 L180 8 L192 30 L214 14 L210 40 Z" fill="#f97316" stroke="#140928" stroke-width="4"/>
+          </svg>
+          <div class="badge badge-orange" style="margin-top: 8px;">100% Local Processing • Never Leaves Your Machine</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Upload + OpenCV Cartoonizer + Reusable Character Workbench -->
+    <section id="uploadStudio" class="studio-section">
+      <div class="container studio-grid">
+        <!-- Left Column: Upload, Crop & OpenCV Controls -->
+        <div class="comic-card">
+          <h2 class="section-heading">📸 Step 1: Upload &amp; Cartoonize Your Face</h2>
+          <p class="section-lead">
+            Use a front-facing photo you own or have permission to use. Processed locally in Python OpenCV — never sent to external AI APIs or saved permanently.
+          </p>
+
+          <div id="uploadDropzone" class="dropzone" role="button" tabindex="0">
+            <div class="dropzone-icon">🖼️✨</div>
+            <h3 style="margin:0 0 6px; font-family:var(--font-display);">Drag &amp; Drop Your Photo Here</h3>
+            <p style="margin:0 0 14px; color:var(--text-muted); font-size:0.9rem;">
+              Supports JPEG, PNG &amp; WEBP (max 10 MB)
+            </p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button id="browsePhotoBtn" type="button" class="btn btn-primary">📂 Browse Photograph</button>
+              <button id="loadDemoStarBtn" type="button" class="btn btn-cyan">🤖 Load Demo Star</button>
+            </div>
+            <input id="photoFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+          </div>
+
+          <div class="upload-guidelines">
+            <span class="badge badge-purple">💡 Best Results: Front-facing, bright lighting</span>
+            <span class="badge badge-green">🔒 Privacy-First: Local Memory Only</span>
+          </div>
+
+          <!-- Interactive Manual Crop & OpenCV Filter Panel -->
+          <div id="cropperPanel" class="cropper-panel hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+              <strong>✂️ Frame Full Head (Hair to Chin) Inside Oval</strong>
+              <div style="display:flex; gap:8px;">
+                <button id="resetCropFramingBtn" type="button" class="btn btn-sm btn-cyan">Center</button>
+                <button id="replacePhotoBtn" type="button" class="btn btn-sm btn-ghost">Replace</button>
+                <button id="resetCropBtn" type="button" class="btn btn-sm btn-danger">Reset</button>
+              </div>
+            </div>
+
+            <div class="cropper-canvas-wrap">
+              <canvas id="cropCanvas" width="280" height="280"></canvas>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-group">
+                <label>Crop Zoom <span id="cropZoomValue">1.00x</span></label>
+                <input id="cropZoomSlider" type="range" min="0.45" max="2.8" step="0.05" value="1" />
+              </div>
+              <div class="control-group">
+                <label>Rotate <span id="cropRotateValue">0°</span></label>
+                <input id="cropRotateSlider" type="range" min="-30" max="30" step="1" value="0" />
+              </div>
+            </div>
+
+            <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Background Handling:</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="chip-btn bg-mode-btn active" data-bg-mode="original">🖼️ Original Photo</button>
+                <button type="button" class="chip-btn bg-mode-btn" data-bg-mode="cutout">✂️ Transparent Head Cutout</button>
+              </div>
+            </div>
+
+            <div class="style-pills" aria-label="Cartoon Style Selection">
+              <button type="button" class="style-pill active" data-style="smooth">
+                ✨ Smooth Cartoon
+                <small>Soft shading &amp; fine lines</small>
+              </button>
+              <button type="button" class="style-pill" data-style="3d">
+                🧊 3D Cartoon
+                <small>Rounded shading &amp; vibrant</small>
+              </button>
+              <button type="button" class="style-pill" data-style="comic">
+                💥 Comic Cartoon
+                <small>Clean bold ink &amp; vibrant</small>
+              </button>
+            </div>
+
+            <div class="controls-grid" style="margin-bottom:14px;">
+              <div class="control-group">
+                <label>Cartoon Intensity <span id="cvIntensityValue">65%</span></label>
+                <input id="cvIntensitySlider" type="range" min="20" max="100" value="65" />
+              </div>
+              <div class="control-group">
+                <label>Outline Strength <span id="cvEdgeValue">55%</span></label>
+                <input id="cvEdgeSlider" type="range" min="15" max="100" value="55" />
+              </div>
+              <div class="control-group" style="grid-column: span 2;">
+                <label>Color Vibrancy <span id="cvSatValue">60%</span></label>
+                <input id="cvSatSlider" type="range" min="20" max="100" value="60" />
+              </div>
+            </div>
+
+            <button id="cartoonizeBtn" type="button" class="btn btn-primary btn-lg" style="width:100%;">
+              ✨ Convert to Cartoon (Local OpenCV)
+            </button>
+          </div>
+
+          <div id="processingStatusBar" class="processing-bar hidden">
+            <div class="spinner"></div>
+            <span id="processingStatusText">Running local OpenCV cartoonization...</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Reusable Character Preview & Puppet Calibration -->
+        <div class="comic-card">
+          <h2 class="section-heading">🎭 Step 2: Your Reusable Cartoon Character</h2>
+          <p id="cartoonPreviewMeta" class="section-lead">
+            No photo converted yet — upload a selfie or try 'Load Demo Star'!
+          </p>
+
+          <div class="comparison-row">
+            <div style="display:flex; gap:8px; justify-content:center;">
+              <div class="face-thumb-box" title="Cropped Portrait" style="width:50px;height:50px;">
+                <img id="origFaceThumb" src="/assets/icons/favicon.svg" alt="Original Cropped Face" />
+              </div>
+              <div class="face-thumb-box" title="OpenCV Cartoon Face" style="width:50px;height:50px; border-color:var(--cyan);">
+                <img id="toonFaceThumb" src="/assets/icons/favicon.svg" alt="Cartoonized Face" />
+              </div>
+            </div>
+            <div style="font-size:0.86rem; color:var(--text-muted);">
+              <strong>Character Consistency Engine:</strong> Your cartoonized face locks onto the puppet's head anchor and travels across Dance, Sing, and Punch automatically!
+            </div>
+          </div>
+
+          <div class="stage-shell">
+            <canvas id="homeStageCanvas" class="stage-canvas" width="640" height="480"></canvas>
+            <div class="stage-overlay-top">
+              <span id="homeAvatarStateBadge" class="state-pill">STATE: IDLE</span>
+              <button id="clearActiveCharacterBtn" type="button" class="btn btn-sm btn-ghost" style="pointer-events:auto;">
+                Reset Star
+              </button>
+            </div>
+          </div>
+
+          <!-- Puppet Calibration Panel -->
+          <div class="calibration-panel">
+            <div class="calibration-header">
+              <strong>🎛️ Manual Face Fit &amp; Outfit</strong>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <button id="resetFacePositionBtn" type="button" class="btn btn-sm btn-cyan">Reset Position</button>
+                <label style="font-size:0.82rem; font-weight:700; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input id="mouthOverlayToggle" type="checkbox" checked />
+                  Animated Mouth
+                </label>
+              </div>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-group">
+                <label>Face Zoom <span id="faceScaleValue">1.00x</span></label>
+                <input id="faceScaleSlider" type="range" min="0.55" max="1.8" step="0.02" value="1" />
+              </div>
+              <div class="control-group">
+                <label>Face Tilt <span id="faceRotValue">0°</span></label>
+                <input id="faceRotSlider" type="range" min="-25" max="25" step="1" value="0" />
+              </div>
+              <div class="control-group">
+                <label>Horizontal Position <span id="faceXValue">0px</span></label>
+                <input id="faceXSlider" type="range" min="-45" max="45" step="1" value="0" />
+              </div>
+              <div class="control-group">
+                <label>Vertical Position <span id="faceYValue">0px</span></label>
+                <input id="faceYSlider" type="range" min="-45" max="45" step="1" value="0" />
+              </div>
+              <div class="control-group" style="grid-column: span 2;">
+                <label>Mouth Anchor Vertical Position (% of Face Height)</label>
+                <input id="mouthYSlider" type="range" min="58" max="86" step="1" value="74" />
+              </div>
+            </div>
+
+            <div style="margin-top:10px; font-size:0.82rem; font-weight:700; color:var(--text-muted);">Body Outfit:</div>
+            <div class="outfit-row">
+              <button type="button" class="chip-btn outfit-btn active" data-outfit="arcade">⚡ Arcade Jacket</button>
+              <button type="button" class="chip-btn outfit-btn" data-outfit="bhangra">🥁 Bhangra Kurta</button>
+              <button type="button" class="chip-btn outfit-btn" data-outfit="disco">🪩 Disco Suit</button>
+              <button type="button" class="chip-btn outfit-btn" data-outfit="boxer">🥊 Boxer Kit</button>
+            </div>
+
+            <div style="margin-top:10px; font-size:0.82rem; font-weight:700; color:var(--text-muted);">Head Accessory:</div>
+            <div class="accessory-row">
+              <button type="button" class="chip-btn accessory-btn active" data-accessory="none">😎 None</button>
+              <button type="button" class="chip-btn accessory-btn" data-accessory="spiky">⚡ Spikes</button>
+              <button type="button" class="chip-btn accessory-btn" data-accessory="crown">👑 Crown</button>
+              <button type="button" class="chip-btn accessory-btn" data-accessory="headphones">🎧 Headphones</button>
+              <button type="button" class="chip-btn accessory-btn" data-accessory="turban">🪭 Pagdi</button>
+              <button type="button" class="chip-btn accessory-btn" data-accessory="headband">🥊 Headband</button>
+            </div>
+
+            <div style="margin-top:10px; font-size:0.82rem; font-weight:700; color:var(--text-muted);">Test Expressions:</div>
+            <div class="state-demo-row">
+              <button type="button" class="chip-btn state-test-btn active" data-state="IDLE">😌 Idle</button>
+              <button type="button" class="chip-btn state-test-btn" data-state="LAUGHING">😂 Laugh</button>
+              <button type="button" class="chip-btn state-test-btn" data-state="SURPRISED">😲 Surprised</button>
+              <button type="button" class="chip-btn state-test-btn" data-state="DIZZY">😵 Dizzy</button>
+              <button type="button" class="chip-btn state-test-btn" data-state="CELEBRATING">🥳 Celebrate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Main Activity Cards -->
+    <section id="activitiesSection" class="activities-section">
+      <div class="container">
+        <h2 class="section-heading">🎮 Step 3: Pick an Arcade Stage!</h2>
+        <p class="section-lead">Your same personalized cartoon character performs in every stage without re-uploading.</p>
+
+        <div class="activities-grid">
+          <article class="activity-card activity-dance">
+            <div>
+              <div class="activity-emoji">💃🪩</div>
+              <h3>MAKE ME DANCE</h3>
+              <p class="activity-quote">"Let's see if your cartoon has rhythm!"</p>
+              <p class="activity-desc">
+                Bollywood, Bhangra, Cyber Robot, Retro Disco, Noodle Madness &amp; Epic Slow-Motion dances with original beats, animated spotlights, funny captions &amp; video export.
+              </p>
+            </div>
+            <a href="/dance.html" class="btn btn-primary btn-lg">Open Dance Studio →</a>
+          </article>
+
+          <article class="activity-card activity-sing">
+            <div>
+              <div class="activity-emoji">🎤🎶</div>
+              <h3>MAKE ME SING</h3>
+              <p class="activity-quote">"Your voice. Our stage. Maximum drama!"</p>
+              <p class="activity-desc">
+                Sing 7 original tracks (Comedy, Romantic, Sad, Rap, English, Hindi &amp; Kannada), record your own mic voice or upload audio with Web Audio mouth sync!
+              </p>
+            </div>
+            <a href="/sing.html" class="btn btn-primary btn-lg">Open Karaoke Stage →</a>
+          </article>
+
+          <article class="activity-card activity-punch">
+            <div>
+              <div class="activity-emoji">🥊💥</div>
+              <h3>PUNCH MY CARTOON</h3>
+              <p class="activity-quote">"Meet your cartoon's worst workout!"</p>
+              <p class="activity-desc">
+                Tap, click, or smash keys in a goofy non-graphic slapstick boxing ring! Trigger wobbles, dizzy stars, soft mat bounces, combos &amp; cartoon SFX.
+              </p>
+            </div>
+            <a href="/punch.html" class="btn btn-primary btn-lg">Enter Boxing Ring →</a>
+          </article>
+
+          <article class="activity-card activity-cricket">
+            <div>
+              <div class="activity-emoji">🏏🏆</div>
+              <h3>CRICKET CHAMPION</h3>
+              <p class="activity-quote">"Your Cartoon. Your Bat. Your Six!"</p>
+              <p class="activity-desc">
+                Make your cartoon a cricket superstar. Hit boundaries, smash sixes and win the match! Real timing-based batting, 6 shot styles, stadium scoreboard &amp; fireworks.
+              </p>
+            </div>
+            <a href="/cricket.html" class="btn btn-primary btn-lg">Play Cricket League →</a>
+          </article>
+
+          <article class="activity-card activity-superhero">
+            <div>
+              <div class="activity-emoji">🦸⚡</div>
+              <h3>SUPERHERO COSTUMES</h3>
+              <p class="activity-quote">"Same Face. Unlimited Superpowers!"</p>
+              <p class="activity-desc">
+                Your cartoon face, a brand-new superhero body and unlimited powers! Choose 8 full-body costumes, custom armor &amp; capes, and carry your suit across every activity.
+              </p>
+            </div>
+            <a href="/superhero.html" class="btn btn-primary btn-lg">Open Hero Studio →</a>
+          </article>
+
+          <article class="activity-card activity-slap">
+            <div>
+              <div class="activity-emoji">👋💥</div>
+              <h3>SLAP YOUR ENVY</h3>
+              <p class="activity-quote">"5-Phase Wind-Up. Hit-Stop Zoom. PAAADAAAK!!!"</p>
+              <p class="activity-desc">
+                Fictional Bollywood comic slapstick with 4 slap styles (Normal, Super, Slow-Mo, Thunder), cheek deformation, spinning spiral eyes, stars, Hindi reaction dialogue &amp; timing score!
+              </p>
+            </div>
+            <a href="/slap.html" class="btn btn-primary btn-lg">Enter Slap Arena →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Creations -->
+    <section class="recent-section">
+      <div class="container comic-card">
+        <h2 class="section-heading">🌟 Recent Local Creations</h2>
+        <p class="section-lead">Stored only in your browser for quick switching during demos. Click "Clear My Photo" anytime to wipe.</p>
+        <div id="recentCreationsGrid" class="recent-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>TOON TAMASHA</strong> — College Tech Connect Project • Local Computer Vision &amp; Browser Animation
+      </div>
+      <div class="privacy-pill">🔒 Zero Paid APIs • No Permanent Server Photo Storage</div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

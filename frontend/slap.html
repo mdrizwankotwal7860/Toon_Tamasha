@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLAP YOUR ENVY — TOON TAMASHA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/avatar.css" />
+  <link rel="stylesheet" href="/css/slap.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/icons/favicon.svg" alt="Toon Tamasha Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">TOON TAMASHA</span>
+          <span class="brand-sub">Slap Your Envy • Exaggerated Comic Slapstick</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Arcade Activities">
+        <a href="/" class="nav-pill" data-page="home">🎨 Studio</a>
+        <a href="/dance.html" class="nav-pill nav-dance" data-page="dance">💃 Dance</a>
+        <a href="/sing.html" class="nav-pill nav-sing" data-page="sing">🎤 Sing</a>
+        <a href="/punch.html" class="nav-pill nav-punch" data-page="punch">🥊 Punch</a>
+        <a href="/cricket.html" class="nav-pill nav-cricket" data-page="cricket">🏏 Cricket</a>
+        <a href="/superhero.html" class="nav-pill nav-superhero" data-page="superhero">🦸 Hero</a>
+        <a href="/slap.html" class="nav-pill nav-slap active" data-page="slap">👋 Slap Envy</a>
+      </nav>
+
+      <div class="nav-pills">
+        <div id="sessionAvatarChip" class="session-chip hidden">
+          <img id="sessionAvatarThumb" class="session-thumb" src="/assets/icons/favicon.svg" alt="Active Star" />
+          <span id="sessionAvatarLabel">Active Star</span>
+        </div>
+        <button id="globalClearDataBtn" type="button" class="btn btn-sm btn-ghost">🧹 Clear My Photo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="noAvatarBanner" class="no-avatar-banner hidden">
+      <div>
+        <strong>👋 No uploaded cartoon photo found in this session!</strong>
+        <div style="font-size:0.9rem; color:var(--text-muted);">Upload your photo in the Studio or load our built-in Demo Star right here.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/" class="btn btn-sm btn-primary">Upload Photo</a>
+        <button id="quickLoadDemoBtn" type="button" class="btn btn-sm btn-cyan">Load Demo Star</button>
+      </div>
+    </div>
+
+    <div class="slap-layout">
+      <!-- Left: Comedy Slapstick Arena Stage, Timing Challenge & Export -->
+      <div>
+        <div class="stage-shell slap-stage-wrap">
+          <canvas id="slapStageCanvas" class="stage-canvas" width="800" height="500" title="Time the gold meter and click SLAP NOW!"></canvas>
+          <div class="stage-overlay-top">
+            <span id="slapPhaseBadge" class="state-pill">PHASE: READY</span>
+            <span id="slapStyleBadge" class="badge badge-yellow">👋 Normal Slap</span>
+          </div>
+        </div>
+
+        <div class="slap-timing-panel">
+          <div class="slap-timing-header">
+            <span>🎯 Timing Challenge: Click <strong>SLAP NOW!</strong> or press <kbd>Space</kbd> when the bar hits GOLD!</span>
+            <span id="slapTimingZoneLabel" class="badge badge-cyan">AIMING...</span>
+          </div>
+          <div class="slap-timing-track" aria-label="Slap Timing Accuracy Bar">
+            <div class="slap-timing-sweetspot"></div>
+            <div id="slapTimingCursor" class="slap-timing-cursor"></div>
+          </div>
+
+          <div class="slap-cta-row">
+            <button id="slapNowBtn" type="button" class="btn btn-primary btn-lg">👋 SLAP NOW! (Space)</button>
+            <button id="slapReplayBtn" type="button" class="btn btn-cyan" disabled>🔁 Replay Slap</button>
+            <button id="slapResetBtn" type="button" class="btn btn-danger btn-sm">🔄 Reset Score</button>
+          </div>
+
+          <div class="slap-audio-row">
+            <button id="slapMuteBtn" type="button" class="btn btn-sm btn-ghost">🔊 Mute SFX</button>
+            <label>
+              Volume:
+              <input id="slapVolumeSlider" type="range" min="0" max="100" step="5" value="85" />
+              <span id="slapVolumeValue">85%</span>
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; margin-left:auto;">
+              <input id="slapReducedMotionToggle" type="checkbox" />
+              Reduced Motion
+            </label>
+          </div>
+        </div>
+
+        <div class="export-card">
+          <h3 style="margin:0 0 8px; font-family:var(--font-display);">🎥 Record &amp; Export Slap Comedy Reel</h3>
+          <p id="exportSupportNote" style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">
+            Record the 5-phase dramatic wind-up, PAAADAAAK impact, SFX, and reaction dialogue to WebM locally.
+          </p>
+          <div class="export-controls">
+            <button id="exportStartBtn" type="button" class="btn btn-pink">⏺ Start Recording</button>
+            <button id="exportStopBtn" type="button" class="btn btn-ghost" disabled>⏹ Stop Recording</button>
+            <span id="exportStatus" class="rec-indicator hidden"></span>
+          </div>
+          <div id="exportPreviewBox" class="export-preview-box hidden">
+            <video id="exportPreviewVideo" class="export-preview-video" controls playsinline></video>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="exportReplayBtn" type="button" class="btn btn-sm btn-cyan">🔁 Replay Clip</button>
+              <button id="exportDownloadBtn" type="button" class="btn btn-sm btn-primary" disabled>⬇️ Download WebM</button>
+              <button id="exportMp4Btn" type="button" class="btn btn-sm btn-purple hidden" disabled>Download MP4 (FFmpeg)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Scoreboard, Slap Styles, Cast & Funny Reasons -->
+      <div class="comic-card">
+        <h2 class="section-heading">👋 Slap Your Envy Arena</h2>
+        <p class="section-lead">100% fictional Bollywood cartoon slapstick — zero hurt feelings, maximum <strong>PAAADAAAK!!!</strong> comedy!</p>
+
+        <div class="slap-scoreboard">
+          <div class="slap-stat">
+            <div class="slap-stat-label">Slap Score</div>
+            <div id="slapTotalScore" class="slap-stat-value">0</div>
+          </div>
+          <div class="slap-stat">
+            <div class="slap-stat-label">Best Score</div>
+            <div id="slapHighScore" class="slap-stat-value">0</div>
+          </div>
+          <div class="slap-stat">
+            <div class="slap-stat-label">Perfects</div>
+            <div id="slapPerfectCount" class="slap-stat-value">0</div>
+          </div>
+        </div>
+
+        <div class="slap-feedback-box">
+          <div id="slapFeedbackTitle" class="slap-feedback-title">READY FOR COMEDY ACTION!</div>
+          <div id="slapFeedbackSub" class="slap-feedback-sub">Pick a style, hit the golden timing zone, and watch the slow-mo cheek snap!</div>
+        </div>
+
+        <h3 style="margin:0 0 8px; font-family:var(--font-display);">⚡ Choose Slap Style</h3>
+        <div id="slapStylesGrid" class="slap-styles-grid"></div>
+
+        <div class="slap-field">
+          <label for="slapPlayerSelect">🎭 Your Cartoon Player</label>
+          <select id="slapPlayerSelect" class="slap-select"></select>
+        </div>
+
+        <div class="slap-field">
+          <label for="slapTargetSelect">😈 Fictional Envy Target</label>
+          <select id="slapTargetSelect" class="slap-select"></select>
+        </div>
+
+        <div id="slapCustomTargetBox" class="slap-consent-box hidden">
+          <label style="display:flex; gap:8px; align-items:flex-start; cursor:pointer; font-weight:700; margin-bottom:8px;">
+            <input id="slapConsentCheckbox" type="checkbox" style="margin-top:3px;" />
+            <span>I confirm I have permission / explicit consent to use this uploaded photo locally for cartoon comedy.</span>
+          </label>
+          <input id="slapCustomTargetFile" type="file" accept="image/png,image/jpeg,image/webp" disabled />
+          <div id="slapCustomStatus" style="margin-top:6px; color:var(--text-muted); font-size:0.78rem;">Check consent box above to unlock local OpenCV target portrait upload.</div>
+        </div>
+
+        <div class="slap-field">
+          <label for="slapReasonInput">💬 Funny Reason for the Slap</label>
+          <div id="slapReasonChips" class="slap-reason-chips"></div>
+          <input id="slapReasonInput" type="text" maxlength="90" class="slap-input" placeholder="Enter your funny comedy reason..." />
+        </div>
+
+        <div style="margin-top:16px; padding-top:12px; border-top:2px dashed rgba(255,255,255,0.2); display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/" class="btn btn-sm btn-ghost">🎨 Edit Studio Character</a>
+          <a href="/superhero.html" class="btn btn-sm btn-purple">🦸 Equip Hero Suit</a>
+          <a href="/punch.html" class="btn btn-sm btn-orange">🥊 Switch to Punch</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/slap-controller.js"></script>
+</body>
+</html>

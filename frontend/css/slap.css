@@ -1,0 +1,268 @@
+/* TOON TAMASHA — SLAP YOUR ENVY Comedy Slapstick Arena Styles */
+
+.slap-layout {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 24px;
+  padding: 20px 0 36px;
+  align-items: start;
+}
+
+.slap-stage-wrap {
+  position: relative;
+}
+
+.slap-stage-wrap canvas {
+  cursor: pointer;
+}
+
+.slap-timing-panel {
+  margin-top: 14px;
+  background: var(--bg-card);
+  border: var(--border-comic);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-comic);
+  padding: 14px 16px;
+}
+
+.slap-timing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.slap-timing-track {
+  position: relative;
+  height: 28px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  background: linear-gradient(
+    90deg,
+    #ef4444 0%,
+    #f97316 20%,
+    #22d3ee 34%,
+    #facc15 44%,
+    #fde047 56%,
+    #22d3ee 66%,
+    #f97316 80%,
+    #ef4444 100%
+  );
+  overflow: hidden;
+  box-shadow: inset 0 3px 0 rgba(18, 8, 38, 0.35);
+}
+
+.slap-timing-sweetspot {
+  position: absolute;
+  left: 42.5%;
+  width: 15%;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.28);
+  border-left: 2px dashed var(--ink);
+  border-right: 2px dashed var(--ink);
+}
+
+.slap-timing-cursor {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 12px;
+  margin-left: -6px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.95);
+  left: 50%;
+  pointer-events: none;
+}
+
+.slap-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.slap-audio-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.16);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.slap-audio-row input[type="range"] {
+  accent-color: var(--yellow);
+  vertical-align: middle;
+}
+
+.slap-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.slap-stat {
+  background: rgba(18, 8, 38, 0.68);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.slap-stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--cyan);
+}
+
+.slap-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--yellow);
+}
+
+.slap-feedback-box {
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(236, 72, 153, 0.24));
+  border: 2.5px solid var(--yellow);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.slap-feedback-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--yellow);
+}
+
+.slap-feedback-sub {
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-top: 3px;
+}
+
+.slap-styles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.slap-style-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 2.5px solid var(--ink);
+  background: var(--bg-surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+
+.slap-style-btn:hover {
+  transform: translateY(-2px);
+  background: #472c91;
+}
+
+.slap-style-btn.active {
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  color: var(--ink);
+}
+
+.slap-style-btn small {
+  font-size: 0.72rem;
+  opacity: 0.88;
+  line-height: 1.3;
+}
+
+.slap-field {
+  margin-bottom: 12px;
+}
+
+.slap-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.slap-select,
+.slap-input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 2.5px solid var(--ink);
+  background: rgba(18, 8, 38, 0.72);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.slap-consent-box {
+  background: rgba(34, 211, 238, 0.1);
+  border: 2px dashed var(--cyan);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+}
+
+.slap-reason-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.slap-reason-chip {
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slap-reason-chip.active {
+  background: var(--pink);
+  color: #ffffff;
+}
+
+@media (max-width: 980px) {
+  .slap-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .slap-styles-grid,
+  .slap-scoreboard {
+    grid-template-columns: 1fr;
+  }
+}

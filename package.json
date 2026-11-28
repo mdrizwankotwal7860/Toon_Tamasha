@@ -1,0 +1,11 @@
+{
+  "name": "toon-tamasha-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TOON TAMASHA Vercel static frontend build & test runner",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate_vercel_env.mjs",
+    "test": "node tests/test_game_logic.mjs"
+  }
+}

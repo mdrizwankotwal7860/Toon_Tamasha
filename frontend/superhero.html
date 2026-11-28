@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPERHERO STUDIO — TOON TAMASHA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/avatar.css" />
+  <link rel="stylesheet" href="/css/superhero.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/icons/favicon.svg" alt="Toon Tamasha Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">TOON TAMASHA</span>
+          <span class="brand-sub">Superhero Studio • Same Face. Unlimited Superpowers!</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Arcade Activities">
+        <a href="/" class="nav-pill" data-page="home">🎨 Studio</a>
+        <a href="/dance.html" class="nav-pill nav-dance" data-page="dance">💃 Dance</a>
+        <a href="/sing.html" class="nav-pill nav-sing" data-page="sing">🎤 Sing</a>
+        <a href="/punch.html" class="nav-pill nav-punch" data-page="punch">🥊 Punch</a>
+        <a href="/cricket.html" class="nav-pill nav-cricket" data-page="cricket">🏏 Cricket</a>
+        <a href="/superhero.html" class="nav-pill nav-superhero active" data-page="superhero">🦸 Hero</a>
+        <a href="/slap.html" class="nav-pill nav-slap" data-page="slap">👋 Slap Envy</a>
+      </nav>
+
+      <div class="nav-pills">
+        <div id="sessionAvatarChip" class="session-chip hidden">
+          <img id="sessionAvatarThumb" class="session-thumb" src="/assets/icons/favicon.svg" alt="Active Star" />
+          <span id="sessionAvatarLabel">Active Star</span>
+        </div>
+        <button id="globalClearDataBtn" type="button" class="btn btn-sm btn-ghost">🧹 Clear My Photo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="noAvatarBanner" class="no-avatar-banner hidden">
+      <div>
+        <strong>👋 No uploaded cartoon photo found in this session!</strong>
+        <div style="font-size:0.9rem; color:var(--text-muted);">Upload your photo on the Studio homepage or load the built-in Demo Star right here.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/" class="btn btn-sm btn-primary">Upload Photo</a>
+        <button id="quickLoadDemoBtn" type="button" class="btn btn-sm btn-cyan">Load Demo Star</button>
+      </div>
+    </div>
+
+    <div class="hero-studio-layout">
+      <!-- Left: Superhero Action Stage + Action Bar + Export -->
+      <div>
+        <div class="stage-shell">
+          <canvas id="superheroStageCanvas" class="stage-canvas" width="720" height="540"></canvas>
+          <div class="stage-overlay-top">
+            <span id="stageStateBadge" class="state-pill">STATE: IDLE</span>
+            <span id="activeCostumeBadge" class="badge badge-yellow">🦸 No Costume Applied</span>
+          </div>
+        </div>
+
+        <div class="comic-card" style="margin-top:16px; padding:16px 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0; font-family:var(--font-display);">⚡ Superhero Action Stage</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="heroReplayBtn" type="button" class="btn btn-sm btn-cyan">🔁 Replay</button>
+              <button id="heroStopBtn" type="button" class="btn btn-sm btn-danger">⏹ Stop</button>
+              <button id="heroMuteBtn" type="button" class="btn btn-sm btn-ghost">🔊 Mute SFX</button>
+            </div>
+          </div>
+          <div id="heroActionsGrid" class="hero-actions-grid"></div>
+        </div>
+
+        <div class="export-card">
+          <h3 style="margin:0 0 8px; font-family:var(--font-display);">🎥 Record &amp; Export Superhero Reel</h3>
+          <p id="exportSupportNote" style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">
+            Record your superhero transformation and power blasts locally via Canvas captureStream().
+          </p>
+          <div class="export-controls">
+            <button id="exportStartBtn" type="button" class="btn btn-pink">⏺ Start Recording</button>
+            <button id="exportStopBtn" type="button" class="btn btn-ghost" disabled>⏹ Stop Recording</button>
+            <span id="exportStatus" class="rec-indicator hidden"></span>
+          </div>
+          <div id="exportPreviewBox" class="export-preview-box hidden">
+            <video id="exportPreviewVideo" class="export-preview-video" controls playsinline></video>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="exportReplayBtn" type="button" class="btn btn-sm btn-cyan">🔁 Replay Clip</button>
+              <button id="exportDownloadBtn" type="button" class="btn btn-sm btn-primary" disabled>⬇️ Download WebM</button>
+              <button id="exportMp4Btn" type="button" class="btn btn-sm btn-purple hidden" disabled>Download MP4 (FFmpeg)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Full-Body Costume Collection & Custom Hero Builder -->
+      <div class="comic-card">
+        <h2 class="section-heading">🦸 Superhero Costumes</h2>
+        <p class="section-lead">"Same Face. Unlimited Superpowers!" — Full-body layered costumes that persist across Dance, Sing, Punch &amp; Cricket.</p>
+
+        <div id="costumeCardsGrid" class="costume-cards-grid"></div>
+
+        <div class="persistence-bar">
+          <button id="applyCostumeBtn" type="button" class="btn btn-primary">⚡ Apply Costume</button>
+          <button id="removeCostumeBtn" type="button" class="btn btn-ghost">🧹 Remove Costume</button>
+          <button id="resetCharacterBtn" type="button" class="btn btn-danger">🔄 Reset Character</button>
+        </div>
+
+        <!-- Custom Superhero Designer (visible when Custom Superhero is selected) -->
+        <div id="customHeroPanel" class="custom-hero-panel hidden">
+          <h3 style="margin:0 0 10px; font-family:var(--font-display);">🎨 Custom Superhero Builder</h3>
+          <div class="custom-hero-grid">
+            <label class="custom-field">
+              Main Suit Colour
+              <input id="heroPrimaryColor" type="color" value="#dc2626" />
+            </label>
+            <label class="custom-field">
+              Secondary / Armour
+              <input id="heroSecondaryColor" type="color" value="#facc15" />
+            </label>
+            <label class="custom-field">
+              Cape Colour
+              <input id="heroCapeColor" type="color" value="#2563eb" />
+            </label>
+            <label class="custom-field" style="justify-content:center;">
+              <span>Flowing Cape</span>
+              <span style="display:flex; align-items:center; gap:8px; color:var(--text);">
+                <input id="heroCapeToggle" type="checkbox" checked /> Enable Cape
+              </span>
+            </label>
+            <label class="custom-field">
+              Chest Emblem
+              <select id="heroEmblemSelect">
+                <option value="star">⭐ Star</option>
+                <option value="bolt">⚡ Lightning Bolt</option>
+                <option value="shield">🛡️ Shield Crest</option>
+                <option value="core">💠 Energy Core</option>
+                <option value="wing">🦇 Wing Emblem</option>
+              </select>
+            </label>
+            <label class="custom-field">
+              Gloves / Fists
+              <select id="heroGlovesSelect">
+                <option value="armoured">🤖 Armoured Gauntlets</option>
+                <option value="giant">💪 Giant Power Fists</option>
+                <option value="gauntlet">💎 Cosmic Jewel Gauntlet</option>
+                <option value="tactical">🛡️ Tactical Gloves</option>
+                <option value="stealth">🦇 Stealth Gloves</option>
+              </select>
+            </label>
+            <label class="custom-field">
+              Boots
+              <select id="heroBootsSelect">
+                <option value="metal">⚡ Metallic Armour Boots</option>
+                <option value="stealth">🦇 Stealth Boots</option>
+                <option value="giant">🦶 Giant Barefoot</option>
+                <option value="sneaker">👟 Arcade Sneakers</option>
+              </select>
+            </label>
+            <label class="custom-field">
+              Open-Face Mask / Gear
+              <select id="heroAccessorySelect">
+                <option value="hero_mask">⭐ Forehead Star Band</option>
+                <option value="hero_visor">🤖 Open Tech Visor</option>
+                <option value="hero_cowl">🦇 Bat-Ear Cowl</option>
+                <option value="hero_crown">👑 Storm Crown</option>
+                <option value="none">😎 No Mask</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:2px dashed rgba(255,255,255,0.2); display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/cricket.html" class="btn btn-sm btn-green">🏏 Take Costume to Cricket</a>
+          <a href="/dance.html" class="btn btn-sm btn-orange">💃 Dance in Costume</a>
+          <a href="/sing.html" class="btn btn-sm btn-cyan">🎤 Sing in Costume</a>
+          <a href="/punch.html" class="btn btn-sm btn-pink">🥊 Punch in Costume</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/superhero-controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,649 @@
+# PROJECT: TOON TAMASHA – PERSONALIZED CARTOON ENTERTAINMENT ARCADE
+
+## Project tagline
+"Upload Your Face. Become the Star. Do Crazy Things!"
+
+Act as a senior software architect, frontend game developer, Python computer-vision engineer, character-animation developer and UI/UX specialist.
+
+Your task is to build a complete, functional, highly entertaining website called TOON TAMASHA.
+
+This is a college Tech Connect project.
+
+The website allows users to upload their photographs, convert them into funny cartoon characters and make those same characters perform different activities.
+
+The three MAIN ACTIVITIES are:
+
+1. MAKE ME DANCE
+2. MAKE ME SING
+3. PUNCH MY CARTOON
+
+IMPORTANT BUDGET REQUIREMENT:
+
+The complete application must have ZERO PAID API COST.
+
+Do not use:
+- Paid image-generation APIs.
+- Paid AI video-generation APIs.
+- Paid animation APIs.
+- Paid music-generation APIs.
+- Paid subscriptions.
+- Services requiring a paid trial to continue working.
+
+Use open-source libraries, locally processed images, original animation assets and browser-based technologies.
+
+Do not create a mockup with fake buttons.
+
+Build the actual functional application.
+
+==================================================
+1. MAIN PRODUCT EXPERIENCE
+==================================================
+
+The entire application must be based on ONE personalized cartoon character.
+
+User journey:
+
+STEP 1:
+User opens TOON TAMASHA.
+
+STEP 2:
+User uploads their photograph.
+
+STEP 3:
+The application converts their photograph into a recognizable cartoon.
+
+STEP 4:
+The cartoon character appears in a preview.
+
+STEP 5:
+The user chooses one of three activities:
+- DANCE
+- SING
+- PUNCH
+
+STEP 6:
+The SAME personalized cartoon character performs the selected activity.
+
+STEP 7:
+The user can replay, change activities, download the result or start again.
+
+The core requirement is character consistency.
+
+Do not create three unrelated characters for three different activities.
+
+==================================================
+2. TECH STACK
+==================================================
+
+Frontend:
+- HTML5
+- CSS3
+- Vanilla JavaScript ES6
+- Canvas API
+- SVG animations
+- Web Audio API
+- MediaRecorder API
+
+Backend:
+- Python
+- Flask
+- OpenCV
+- Pillow
+- NumPy
+
+Character animation:
+- Canvas 2D or SVG character puppet.
+- CSS keyframe animations.
+- Sprite sheets where useful.
+- Optional Three.js for a properly rigged character.
+
+Video export:
+- MediaRecorder API.
+- Canvas captureStream().
+- Optional local FFmpeg conversion.
+
+Do not require a GPU or paid cloud infrastructure for the first version.
+
+==================================================
+3. PHOTO UPLOAD SYSTEM
+==================================================
+
+Create a professional upload interface.
+
+Features:
+- Drag-and-drop upload.
+- Browse photographs.
+- Image preview.
+- Crop and reposition.
+- Zoom controls.
+- Replace image.
+- Reset.
+- Validate JPEG, PNG and WEBP.
+- Validate file size.
+- Show processing status.
+
+Ask users to upload their own images or photographs they have permission to use.
+
+Use front-facing photographs for the best cartoon result.
+
+==================================================
+4. LOCAL CARTOON CONVERSION ENGINE
+==================================================
+
+Implement the photo transformation locally using Python OpenCV.
+
+Create:
+
+POST /api/cartoonize
+
+Processing:
+1. Read the uploaded photo.
+2. Validate its format and dimensions.
+3. Correct image orientation.
+4. Resize while preserving aspect ratio.
+5. Apply bilateral filtering.
+6. Apply edge detection.
+7. Apply cartoon-style colour processing.
+8. Combine the colour regions and outlines.
+9. Return the processed cartoon image.
+
+Use:
+- cv2.stylization() where appropriate.
+- Bilateral filters.
+- Adaptive thresholding or edge detection.
+- Adjustable intensity parameters.
+
+Provide three cartoon styles:
+
+A. COMIC STYLE
+Bold outlines and bright colours.
+
+B. SOFT CARTOON
+Smooth shading and gentle outlines.
+
+C. FUNNY CARICATURE STYLE
+More expressive artistic proportions where feasible.
+
+IMPORTANT:
+This is a local computer-vision transformation, not generative AI.
+
+Do not claim that the filter reconstructs a new photorealistic or AI-generated 3D person.
+
+Provide a manual face crop and repositioning tool so the user can adjust the portrait when automatic face detection fails.
+
+Do not make MediaPipe or another downloaded model an absolute requirement for basic operation.
+
+==================================================
+5. REUSABLE PERSONALIZED CARTOON CHARACTER
+==================================================
+
+THIS IS THE MOST IMPORTANT TECHNICAL FEATURE.
+
+Create one reusable cartoon character composed of:
+
+- Uploaded cartoon face.
+- Head layer.
+- Neck layer.
+- Body layer.
+- Left arm.
+- Right arm.
+- Left leg.
+- Right leg.
+- Facial expression overlays.
+
+Use a modular 2D puppet structure.
+
+The cartoon face should remain recognizable during different activities.
+
+Use a dedicated avatar controller that attaches the uploaded cartoon portrait to the character's head anchor.
+
+Allow:
+- Head positioning.
+- Head resizing.
+- Rotation.
+- Expression changes.
+- Idle movement.
+- Body movement.
+
+Build the character using separated SVG or Canvas layers.
+
+Do not merely place a complete photo over a moving cartoon body.
+
+Ensure the face remains aligned during body animation.
+
+Provide a character preview before starting any activity.
+
+Save the processed cartoon locally for the current session so that users do not have to upload it again for every activity.
+
+==================================================
+6. ACTIVITY ONE – MAKE ME DANCE
+==================================================
+
+Create a colourful dance studio.
+
+When the user clicks DANCE:
+
+1. Display their personalized character.
+2. Open the dance selection screen.
+3. Show different dance animations.
+4. Let the user choose a dance.
+5. Start the animation.
+6. Play the associated audio.
+7. Show animated visual effects.
+8. Allow replay and download.
+
+DANCE STYLES:
+
+- Bollywood-inspired dance.
+- Bhangra-inspired dance.
+- Robot dance.
+- Disco dance.
+- Funny dance.
+- Slow-motion dance.
+
+Technical implementation:
+
+Use original or appropriately licensed pre-built body animation sequences.
+
+Use SVG and CSS joints or sprite-sheet animation.
+
+Synchronize head movement with the body.
+
+The user's cartoon face must remain visible during the dance.
+
+Add:
+- Music controls.
+- Pause.
+- Resume.
+- Stop.
+- Replay.
+- Dance duration.
+- Funny captions.
+- Animated stage lighting.
+
+Do not pretend that a CSS animation is an AI-generated personalized dance video.
+
+Call it a personalized cartoon dance animation.
+
+==================================================
+7. ACTIVITY TWO – MAKE ME SING
+==================================================
+
+Create a karaoke performance studio.
+
+When the user clicks SING:
+
+1. Display their personalized cartoon character on a stage.
+2. Show a karaoke microphone.
+3. Allow the user to select an original song.
+4. Allow the user to record their own singing or upload an audio file.
+5. Play the audio.
+6. Animate the character's mouth.
+7. Animate the head and body.
+8. Display lyrics when available.
+9. Allow pause, replay and download.
+
+SONG CATEGORIES:
+
+- Funny comedy song.
+- Romantic-style song.
+- Sad comedy song.
+- Rap performance.
+- English original song.
+- Hindi original song.
+- Kannada original song.
+
+Audio options:
+- Original audio recorded by the project team.
+- User-provided audio.
+- Properly licensed royalty-free music and vocals.
+
+For the free version, do not promise AI-generated singing.
+
+Implement singing as a character performing with real singing audio.
+
+MOUTH SYNCHRONIZATION:
+
+Use Web Audio API AnalyserNode to measure audio intensity.
+
+Use the measured audio level to animate:
+- Mouth closed.
+- Mouth slightly open.
+- Mouth fully open.
+- Smiling mouth.
+
+Use appropriate facial-expression changes during the performance.
+
+The mouth animation must stop when playback ends.
+
+Do not claim phoneme-level lip synchronization unless it is implemented.
+
+Provide mute and replay controls.
+
+==================================================
+8. ACTIVITY THREE – PUNCH MY CARTOON
+==================================================
+
+Create an interactive fictional slapstick boxing arcade game.
+
+When the user clicks PUNCH:
+
+1. Show the personalized cartoon character in a virtual boxing arena.
+2. Show a funny cartoon opponent or punching environment.
+3. Let users tap, click or press a keyboard button.
+4. Trigger cartoon punch reactions.
+5. Increase the hit counter.
+6. Show a funny result.
+
+ANIMATIONS:
+
+- Head wobble.
+- Character rotation.
+- Body squash and stretch.
+- Cartoon stars.
+- Dizzy eyes.
+- Falling onto a soft cartoon mat.
+- Getting back up.
+- Dramatic reaction.
+
+SOUND EFFECTS:
+
+- Cartoon punch.
+- Boing.
+- Bounce.
+- Funny reaction.
+- Victory sound.
+
+FEATURES:
+
+- Punch counter.
+- Combo counter.
+- High score.
+- Reset.
+- Replay.
+- Different character reactions.
+
+Keep the experience clearly fictional and non-graphic.
+
+Do not depict serious injury or realistic violence.
+
+==================================================
+9. WEBSITE DESIGN
+==================================================
+
+Project branding:
+
+TOON TAMASHA
+
+Tagline:
+
+"Your Face. Your Cartoon. Your Madness!"
+
+Create a highly colourful, funny and entertaining arcade website.
+
+Design direction:
+- Electric purple.
+- Yellow.
+- Orange.
+- Cyan.
+- Bright blue.
+- Funny cartoon illustrations.
+- Large playful buttons.
+- Rounded cards.
+- Smooth animations.
+- Attractive typography.
+- Cartoon stage backgrounds.
+- Animated notifications.
+
+HOMEPAGE:
+
+1. Large TOON TAMASHA logo.
+2. Funny cartoon hero illustration.
+3. Welcome heading.
+4. Upload photograph section.
+5. Cartoon transformation preview.
+6. Three large activity cards.
+7. Recent creations.
+8. Funny promotional messages.
+
+Main activity cards:
+
+DANCE:
+"Let's see if your cartoon has rhythm!"
+
+SING:
+"Your voice. Our stage. Maximum drama!"
+
+PUNCH:
+"Meet your cartoon's worst workout!"
+
+Use visually distinct stages for each activity.
+
+Do not overcrowd the homepage.
+
+==================================================
+10. SHARED CHARACTER CONTROLLER
+==================================================
+
+Create a reusable JavaScript avatar controller.
+
+Responsibilities:
+- Store active cartoon image.
+- Load avatar layers.
+- Position the face.
+- Update expressions.
+- Change animation state.
+- Handle activity transitions.
+- Stop active animation.
+- Reset character.
+- Manage sound.
+
+Possible states:
+
+IDLE
+DANCING
+SINGING
+PUNCHING
+DIZZY
+LAUGHING
+SURPRISED
+CELEBRATING
+
+Use one centralized state-management system.
+
+Prevent conflicting animations from running at once.
+
+==================================================
+11. VIDEO AND GIF EXPORT
+==================================================
+
+Allow users to record their cartoon performances.
+
+Use:
+- Canvas captureStream().
+- MediaRecorder API.
+- Web Audio where appropriate.
+
+Support WebM export where supported by the browser.
+
+Include:
+- Start recording.
+- Stop recording.
+- Preview.
+- Download.
+- Replay.
+
+If MP4 conversion is requested, use optional local FFmpeg when installed.
+
+Never display a download button that does not work.
+
+==================================================
+12. PRIVACY AND STORAGE
+==================================================
+
+Implement privacy-conscious local processing.
+
+- Process photographs on the local machine wherever possible.
+- Do not upload images to external AI services.
+- Do not permanently retain photos on the server.
+- Use temporary files only when necessary.
+- Delete temporary files after processing.
+- Provide a clear delete/reset option.
+- Do not use another person's photograph without permission.
+
+==================================================
+13. PROJECT STRUCTURE
+==================================================
+
+Create a clean modular structure:
+
+TOON-TAMASHA/
+
+frontend/
+    index.html
+    dance.html
+    sing.html
+    punch.html
+
+    css/
+        style.css
+        home.css
+        avatar.css
+        dance.css
+        sing.css
+        punch.css
+        responsive.css
+
+    js/
+        app.js
+        upload.js
+        cartoon-preview.js
+        avatar-controller.js
+        avatar-state.js
+        dance-controller.js
+        sing-controller.js
+        punch-controller.js
+        audio-controller.js
+        export-controller.js
+        storage.js
+
+    assets/
+        characters/
+        bodies/
+        animations/
+        audio/
+        backgrounds/
+        icons/
+
+backend/
+    app.py
+    routes/
+        cartoon.py
+    services/
+        cartoon_service.py
+    requirements.txt
+
+README.md
+.gitignore
+
+You can improve this structure if needed but keep the application modular.
+
+==================================================
+14. IMPLEMENTATION WORKFLOW
+==================================================
+
+PHASE 1:
+Inspect the workspace and initialize the project.
+
+PHASE 2:
+Implement photo upload and local cartoon processing.
+
+PHASE 3:
+Implement the reusable personalized cartoon puppet.
+
+PHASE 4:
+Implement DANCE with several working animation clips.
+
+PHASE 5:
+Implement SING with original audio, recording and mouth animation.
+
+PHASE 6:
+Implement PUNCH with interactive cartoon reactions.
+
+PHASE 7:
+Add video recording and download.
+
+PHASE 8:
+Test the complete application.
+
+Build one fully working vertical slice first:
+
+Upload photo → Cartoon conversion → Same personalized character → Dance.
+
+Only after this works correctly, continue to singing and punching.
+
+==================================================
+15. ACCEPTANCE TESTS
+==================================================
+
+Test the following:
+
+TEST 1:
+Upload a front-facing photograph.
+
+TEST 2:
+Confirm the photo converts into a cartoon.
+
+TEST 3:
+Verify the face is visible on the reusable animated body.
+
+TEST 4:
+Click DANCE and confirm the character's body, arms and legs move.
+
+TEST 5:
+Click SING and confirm the character performs alongside actual audio.
+
+TEST 6:
+Record a user's voice singing and replay it with the animated character.
+
+TEST 7:
+Click PUNCH and verify that the character reacts to each action.
+
+TEST 8:
+Switch between all three activities without uploading the photograph again.
+
+TEST 9:
+Export a dance or singing performance as a downloadable video where supported.
+
+TEST 10:
+Confirm the complete application works without external paid APIs or subscriptions.
+
+Fix any errors found during testing.
+
+==================================================
+16. FINAL INSTRUCTIONS
+==================================================
+
+The goal is not to build an ordinary website.
+
+The goal is to create an interactive cartoon entertainment experience where every visitor can become the star.
+
+Prioritize:
+- Same-person cartoon consistency.
+- Smooth animations.
+- Funny interactions.
+- Working buttons.
+- Real audio.
+- Responsive design.
+- Zero paid API usage.
+- A reliable live Tech Connect demonstration.
+
+Do not stop after creating a homepage.
+
+Implement all three working activities.
+
+Do not falsely claim that locally animated characters are AI-generated videos.
+
+Document any technical limitations clearly.
+
+Deliver a complete runnable project with a README and installation instructions.

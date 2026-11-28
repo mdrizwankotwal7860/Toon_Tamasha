@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAKWAAS MUSIC STUDIO — TOON TAMASHA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/avatar.css" />
+  <link rel="stylesheet" href="/css/sing.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/icons/favicon.svg" alt="Toon Tamasha Logo" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">TOON TAMASHA</span>
+          <span class="brand-sub">Hybrid Hindi Comedy Singing Studio</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills">
+        <a href="/" class="nav-pill" data-page="home">🎨 Studio</a>
+        <a href="/dance.html" class="nav-pill nav-dance" data-page="dance">💃 Dance</a>
+        <a href="/sing.html" class="nav-pill nav-sing active" data-page="sing">🎤 Sing</a>
+        <a href="/punch.html" class="nav-pill nav-punch" data-page="punch">🥊 Punch</a>
+        <a href="/cricket.html" class="nav-pill nav-cricket" data-page="cricket">🏏 Cricket</a>
+        <a href="/superhero.html" class="nav-pill nav-superhero" data-page="superhero">🦸 Hero</a>
+        <a href="/slap.html" class="nav-pill nav-slap" data-page="slap">👋 Slap Envy</a>
+      </nav>
+
+      <div class="nav-pills">
+        <div id="sessionAvatarChip" class="session-chip hidden">
+          <img id="sessionAvatarThumb" class="session-thumb" src="/assets/icons/favicon.svg" alt="Active Star" />
+          <span id="sessionAvatarLabel">Active Star</span>
+        </div>
+        <button id="globalClearDataBtn" type="button" class="btn btn-sm btn-ghost">🧹 Clear My Photo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="sing-studio-banner">
+      <div>
+        <h1 style="margin:0; font-family:var(--font-display); font-size:clamp(1.25rem, 2.5vw, 1.85rem);">
+          🎤 TOON TAMASHA – HYBRID HINDI COMEDY SINGING STUDIO
+        </h1>
+        <p style="margin:2px 0 0; font-weight:700; color:var(--yellow-bright);">
+          Two Distinct Modes: Real Human Comedy Singing + Local Windows Hindi Comedy Rap
+        </p>
+      </div>
+      <span id="singAudioStatusBadge" class="badge badge-yellow">Ready • ₹0 Paid APIs</span>
+    </section>
+
+    <!-- Two Distinct Mode Cards -->
+    <section class="dual-mode-grid" aria-label="Singing Engine Modes">
+      <button id="modeRealSongBtn" type="button" class="mode-switch-card active">
+        <span class="mode-card-title">🎙️ MODE A: REAL SONG MODE</span>
+        <span class="mode-card-desc">Perform original Hindi comedy songs with actual recorded singing vocals.</span>
+      </button>
+      <button id="modeAutoRapBtn" type="button" class="mode-switch-card">
+        <span class="mode-card-title">🔊 MODE B: AUTO COMEDY RAP</span>
+        <span class="mode-card-desc">Generate funny Hindi lyrics and perform them with a rhythmic Hindi voice.</span>
+      </button>
+    </section>
+
+    <div id="noAvatarBanner" class="no-avatar-banner hidden">
+      <div>
+        <strong>👋 No uploaded cartoon photo found in this session!</strong>
+        <div style="font-size:0.9rem; color:var(--text-muted);">Upload your photo on Studio or load the built-in Demo Star right here.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/" class="btn btn-sm btn-primary">Upload Photo</a>
+        <button id="quickLoadDemoBtn" type="button" class="btn btn-sm btn-cyan">Load Demo Star</button>
+      </div>
+    </div>
+
+    <div class="sing-layout">
+      <!-- Left Column: Cartoon Stage, Teleprompter, Reactions, Mouth Calibrator, Export -->
+      <div>
+        <div class="stage-shell">
+          <canvas id="singStageCanvas" class="stage-canvas" width="720" height="540"></canvas>
+          <div class="stage-overlay-top">
+            <span id="stageStateBadge" class="state-pill">STATE: IDLE</span>
+            <span id="singCurrentSongLabel" class="badge badge-cyan">🎵 Select a Track or Generate Rap</span>
+          </div>
+        </div>
+
+        <div class="lyrics-teleprompter">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+            <span id="singVocalStatusNote" style="font-size:0.74rem; color:var(--cyan-bright); font-weight:700;">KARAOKE INSTRUMENTAL MODE — Record Vocal in Studio or Pick Auto Comedy Rap</span>
+            <button id="lyricsScriptToggleBtn" type="button" class="chip-btn" title="Switch Hindi / Hinglish script">अ / Aa</button>
+          </div>
+          <p id="lyricsCurrentLine" class="lyrics-current">Select a song in Real Song Mode or generate Hindi Comedy Rap!</p>
+          <p id="lyricsNextLine" class="lyrics-next">Mouth animates strictly from vocal/spoken audio (closes cleanly when vocals stop).</p>
+        </div>
+
+        <!-- Audience Reactions -->
+        <div class="audience-bar">
+          <div class="audience-header">
+            <strong>👏 Audience Reactions &amp; Score</strong>
+            <span class="badge badge-yellow">Score: <span id="singAudienceScore">0</span></span>
+          </div>
+          <div class="audience-buttons">
+            <button id="reactLaughedBtn" type="button" class="btn btn-sm btn-orange">😂 I LAUGHED</button>
+            <button id="reactEncoreBtn" type="button" class="btn btn-sm btn-cyan">🔁 ENCORE</button>
+            <button id="reactBestBtn" type="button" class="btn btn-sm btn-pink">🏆 BEST PERFORMANCE</button>
+            <button id="reactReplayMySongBtn" type="button" class="btn btn-sm btn-purple">🎙️ REPLAY MY VOICE</button>
+          </div>
+        </div>
+
+        <!-- Fine-Tuning Mouth Calibration -->
+        <details class="mouth-cal-drawer">
+          <summary>👄 Fine-Tune Mouth Position &amp; Size (Normalized Face Bounds)</summary>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <span style="font-size:0.78rem; color:var(--text-muted);">Constrained to mouth bounds so eyes, nose &amp; cheeks remain 100% visible.</span>
+            <button id="singResetMouthBtn" type="button" class="btn btn-sm btn-cyan">Reset Mouth Defaults</button>
+          </div>
+          <div class="mouth-cal-grid">
+            <div class="control-group">
+              <label>Mouth X Pos <span id="singMouthXVal">50%</span></label>
+              <input id="singMouthX" type="range" min="35" max="65" step="1" value="50" />
+            </div>
+            <div class="control-group">
+              <label>Mouth Y Pos <span id="singMouthYVal">74%</span></label>
+              <input id="singMouthY" type="range" min="58" max="86" step="1" value="74" />
+            </div>
+            <div class="control-group">
+              <label>Mouth Width <span id="singMouthWVal">21%</span></label>
+              <input id="singMouthW" type="range" min="14" max="28" step="1" value="21" />
+            </div>
+            <div class="control-group">
+              <label>Max Open Height <span id="singMouthOpenHVal">12%</span></label>
+              <input id="singMouthOpenH" type="range" min="7" max="15" step="0.5" value="12" />
+            </div>
+            <div class="control-group">
+              <label>Closed Height <span id="singMouthClosedHVal">2.5%</span></label>
+              <input id="singMouthClosedH" type="range" min="1" max="5" step="0.5" value="2.5" />
+            </div>
+            <div class="control-group">
+              <label>Mouth Tilt <span id="singMouthRotVal">0°</span></label>
+              <input id="singMouthRot" type="range" min="-20" max="20" step="1" value="0" />
+            </div>
+            <div class="control-group" style="grid-column: span 2;">
+              <label>Jaw Opening Intensity <span id="singMouthJawVal">1.00x</span></label>
+              <input id="singMouthJaw" type="range" min="0.4" max="1.4" step="0.05" value="1" />
+            </div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="chip-btn mouth-preview-btn" data-mouth-shape="closed">😐 Closed</button>
+            <button type="button" class="chip-btn mouth-preview-btn" data-mouth-shape="slight">😮 Slight</button>
+            <button type="button" class="chip-btn mouth-preview-btn" data-mouth-shape="medium">🎶 Medium</button>
+            <button type="button" class="chip-btn mouth-preview-btn" data-mouth-shape="wide">😲 High Note</button>
+            <button type="button" class="chip-btn mouth-preview-btn" data-mouth-shape="smile">😊 Smile</button>
+            <button type="button" class="chip-btn mouth-preview-btn" data-mouth-shape="comedy">😜 Comedy</button>
+          </div>
+        </details>
+
+        <!-- Video Export Card -->
+        <div class="export-card">
+          <h3 style="margin:0 0 8px; font-family:var(--font-display);">🎥 Record &amp; Export Performance</h3>
+          <p id="exportSupportNote" style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">
+            Combines Cartoon Animation + Vocals / Spoken Hindi Rap + Backing Music into downloadable WebM video.
+          </p>
+          <div class="export-controls">
+            <button id="exportStartBtn" type="button" class="btn btn-pink">⏺ Start Recording</button>
+            <button id="exportStopBtn" type="button" class="btn btn-ghost" disabled>⏹ Stop Recording</button>
+            <span id="exportStatus" class="rec-indicator hidden"></span>
+          </div>
+          <div id="exportPreviewBox" class="export-preview-box hidden">
+            <video id="exportPreviewVideo" class="export-preview-video" controls playsinline></video>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="exportReplayBtn" type="button" class="btn btn-sm btn-cyan">🔁 Replay Clip</button>
+              <button id="exportDownloadBtn" type="button" class="btn btn-sm btn-primary" disabled>⬇️ Download WebM</button>
+              <button id="exportMp4Btn" type="button" class="btn btn-sm btn-purple hidden" disabled>Download MP4 (FFmpeg)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Performance Style, Mode A/B Panels, Playback & Mixer, Visitor Booth -->
+      <div class="comic-card">
+        <h2 class="section-heading">🎭 Stage Performance Style</h2>
+        <div id="performanceModesGrid" class="perf-modes-grid">
+          <button type="button" class="perf-mode-btn active" data-perf-mode="bollywood_comedy">🎬 Bollywood Comedy</button>
+          <button type="button" class="perf-mode-btn" data-perf-mode="funny_rap">🧢 Funny Rap</button>
+          <button type="button" class="perf-mode-btn" data-perf-mode="sad_comedy">😭 Sad Comedy</button>
+          <button type="button" class="perf-mode-btn" data-perf-mode="desi_celebration">🥁 Desi Celebration</button>
+          <button type="button" class="perf-mode-btn" data-perf-mode="romantic_comedy">💘 Romantic Comedy</button>
+          <button type="button" class="perf-mode-btn" data-perf-mode="kannada_hindi_mix">🌶️ Kannada-Hindi</button>
+        </div>
+
+        <!-- MODE A PANEL: REAL SONG MODE -->
+        <div id="realSongPanel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <h2 class="section-heading" style="margin:0;">🎶 Mode A: Real Song Library (10 Tracks)</h2>
+            <button id="adminStudioToggleBtn" type="button" class="btn btn-sm btn-green">🔐 Team Recording Studio</button>
+          </div>
+          <p class="section-lead" style="margin-bottom:10px;">
+            Tracks show <strong>✅ REAL VOCAL</strong> only after verified recordings are saved; unrecorded tracks run honestly in <strong>KARAOKE INSTRUMENTAL MODE</strong>.
+          </p>
+
+          <div id="songsList" class="songs-list"></div>
+
+          <!-- Team / Admin Local Song Recording Studio -->
+          <div id="adminStudioCard" class="studio-admin-card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong>🎙️ Local Team Song Recording Studio</strong>
+              <span id="adminStatusBadge" class="badge badge-orange">Locked (Admin PIN Required)</span>
+            </div>
+
+            <div id="adminUnlockRow" style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <input id="adminPinInput" type="password" placeholder="Enter local admin PIN (TOON_TAMASHA_ADMIN_PIN)" style="flex:1; min-width:160px; padding:8px 10px; border-radius:8px; border:2px solid var(--ink); background:var(--bg-surface); color:var(--text);" />
+              <button id="adminUnlockBtn" type="button" class="btn btn-sm btn-primary">🔓 Unlock Studio</button>
+            </div>
+
+            <div id="adminStudioControls" class="hidden" style="margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                <span style="font-size:0.85rem;">Recording Target: <strong id="studioTargetSongTitle" style="color:var(--yellow);">Exam Wala Gaana</strong></span>
+                <span id="studioMilestoneBadge" class="badge badge-cyan">Milestone #1 Ready</span>
+              </div>
+
+              <div id="studioLyricsScriptBox" class="generated-lyrics-box" style="margin-bottom:8px; max-height:130px; overflow-y:auto;"></div>
+
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:6px; font-size:0.8rem;">
+                <label style="cursor:pointer; display:flex; align-items:center; gap:5px;">
+                  <input id="studioMonitorBackingChk" type="checkbox" />
+                  Play Backing Track in Headphones During Recording
+                </label>
+                <span id="studioHeadphoneWarning" class="badge badge-pink hidden">🎧 Use Headphones to Prevent Mic Bleed!</span>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.86rem; font-weight:800;">
+                <span id="studioCountdownDisplay" style="color:var(--yellow);">Ready</span>
+                <span id="studioRecTimer">00:00.0</span>
+              </div>
+              <canvas id="studioMicWaveCanvas" class="studio-wave-canvas" width="420" height="62"></canvas>
+
+              <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px;">
+                <button id="studioRecStartBtn" type="button" class="btn btn-sm btn-pink">⏺ Record (3s Countdown)</button>
+                <button id="studioRecStopBtn" type="button" class="btn btn-sm btn-ghost" disabled>⏹ Stop Recording</button>
+                <button id="studioRecRetryBtn" type="button" class="btn btn-sm btn-orange" disabled>🔁 Record Again</button>
+                <button id="studioPreviewBtn" type="button" class="btn btn-sm btn-cyan" disabled>🎧 Listen &amp; Review</button>
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; font-size:0.8rem;">
+                <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
+                  📂 Import Existing Vocal (WAV/MP3/WEBM)
+                  <input id="studioImportFileInput" type="file" accept=".wav,.mp3,.webm,.ogg,.m4a,audio/*" class="hidden" />
+                </label>
+                <label style="cursor:pointer; display:flex; align-items:center; gap:5px;">
+                  <input id="studioOverwriteChk" type="checkbox" />
+                  Confirm Overwrite if Approved Exists
+                </label>
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                <button id="studioSaveOfficialBtn" type="button" class="btn btn-sm btn-primary" disabled>✅ Approve &amp; Save Official Vocal</button>
+                <button id="studioDeleteVocalBtn" type="button" class="btn btn-sm btn-danger">🗑️ Delete Test Vocal</button>
+              </div>
+
+              <div id="studioMixingStatsBox" style="font-size:0.78rem; color:var(--cyan); margin-bottom:8px;"></div>
+
+              <details>
+                <summary style="cursor:pointer; font-size:0.82rem; font-weight:800; color:var(--yellow);">⏱️ Review &amp; Stamp Lyric Line Timings</summary>
+                <div id="studioTimingsList" style="margin-top:8px;"></div>
+                <button id="studioSaveTimingsBtn" type="button" class="btn btn-sm btn-cyan" style="margin-top:6px;">💾 Save Lyric Timestamps</button>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE B PANEL: AUTO COMEDY RAP -->
+        <div id="autoRapPanel" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <h2 class="section-heading" style="margin:0;">🔊 Mode B: Hindi Comedy Rap Studio</h2>
+            <span class="badge badge-pink">SPOKEN RHYTHMIC PERFORMANCE</span>
+          </div>
+          <p class="section-lead" style="margin-bottom:8px;">
+            Generates original comedy lyrics &amp; performs them with installed Windows Hindi WinRT voices on a beat (honestly distinct from singing).
+          </p>
+
+          <div id="winrtVoiceStatusBox" class="generated-lyrics-box" style="margin-bottom:10px;">
+            Checking local Windows WinRT Hindi voices...
+          </div>
+
+          <div class="rap-config-grid">
+            <div style="grid-column: span 2;">
+              <input id="rapTopicInput" type="text" placeholder="Topic (e.g. Make a funny song about my college attendance)" value="College Attendance" />
+            </div>
+            <select id="rapLangSelect">
+              <option value="hindi">Hindi (हिन्दी)</option>
+              <option value="hinglish">Hinglish (Clear Hindi Voice)</option>
+              <option value="kannada">Kannada</option>
+              <option value="english">English</option>
+            </select>
+            <select id="rapVoiceSelect"></select>
+            <select id="rapBeatSelect">
+              <option value="robot">Hip-Hop Comedy Beat</option>
+              <option value="bollywood">Desi Bollywood Groove</option>
+              <option value="bhangra">Dhol Bhangra Bounce</option>
+              <option value="disco">Retro Disco Rap</option>
+            </select>
+            <div style="display:flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:800;">
+              <span>Tempo:</span>
+              <input id="rapBpmSlider" type="range" min="90" max="132" step="2" value="112" style="flex:1;" />
+              <span id="rapBpmVal">112 BPM</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button id="rapGenerateLyricsBtn" type="button" class="btn btn-sm btn-cyan">✨ 1. Generate Fresh Lyrics</button>
+            <button id="rapSynthesizePlayBtn" type="button" class="btn btn-sm btn-primary">🔊 2. Synthesize &amp; Perform Hindi Rap</button>
+          </div>
+
+          <div id="rapLyricsLinesBox" class="generated-lyrics-box hidden" style="margin-bottom:10px;"></div>
+          <div id="rapExportReadyNote" style="font-size:0.76rem; color:var(--cyan); margin-bottom:10px;"></div>
+        </div>
+
+        <!-- Unified Transport, Progress & Separate Stems Mixer -->
+        <div class="progress-wrap">
+          <div id="singProgressFill" class="progress-fill"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+          <span id="singTimeText">0.0s</span>
+          <span>Duration: <strong id="singDurationText">18.0s</strong></span>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button id="singPlaySelectedBtn" type="button" class="btn btn-primary">▶ Perform</button>
+          <button id="singPauseBtn" type="button" class="btn btn-ghost" disabled>⏸ Pause</button>
+          <button id="singResumeBtn" type="button" class="btn btn-cyan" disabled>⏯ Resume</button>
+          <button id="singReplayBtn" type="button" class="btn btn-orange" disabled>🔁 Replay</button>
+          <button id="singStopBtn" type="button" class="btn btn-danger" disabled>⏹ Stop</button>
+          <button id="singMuteBtn" type="button" class="btn btn-sm btn-ghost">🔊 Mute</button>
+        </div>
+
+        <div class="stem-mixer-box">
+          <div class="stem-row">
+            <button id="singMusicToggleBtn" type="button" class="chip-btn active">🎵 Instrumental: ON</button>
+            <input id="singMusicVolSlider" type="range" min="0" max="100" value="65" />
+          </div>
+          <div class="stem-row">
+            <button id="singVocalToggleBtn" type="button" class="chip-btn active">🎤 Vocal / Rap: ON</button>
+            <input id="singVocalVolSlider" type="range" min="0" max="100" value="95" />
+          </div>
+          <div class="stem-row">
+            <span>🔊 Master Vol:</span>
+            <input id="singMasterVolSlider" type="range" min="0" max="100" value="88" />
+          </div>
+          <div style="margin-top:4px;">
+            <button id="singMelodyGuideToggleBtn" type="button" class="chip-btn" title="Optional pitch guide in Karaoke Instrumental Mode">🎹 Pitch Cue: OFF</button>
+          </div>
+        </div>
+
+        <!-- Visitor Karaoke Microphone Booth (Fallback Sing-Along + Upload) -->
+        <div class="mic-booth">
+          <h3 style="margin:0 0 6px; font-family:var(--font-display);">🎤 Visitor Karaoke Sing-Along Booth</h3>
+          <p style="margin:0 0 10px; font-size:0.82rem; color:var(--text-muted);">
+            Sing along using your own microphone in Karaoke Instrumental Mode or upload a custom audio file.
+          </p>
+          <div style="margin-bottom:8px;">
+            <button id="singSingAlongToggleBtn" type="button" class="chip-btn active">🎵 Sing Along Backing: ON</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button id="startMicRecordBtn" type="button" class="btn btn-sm btn-pink">🎙️ Record My Voice</button>
+            <button id="stopMicRecordBtn" type="button" class="btn btn-sm btn-ghost" disabled>⏹ Stop &amp; Listen</button>
+            <button id="replayRecordedVoiceBtn" type="button" class="btn btn-sm btn-cyan" disabled>🔁 Replay My Voice</button>
+            <button id="downloadRecordedVoiceBtn" type="button" class="btn btn-sm btn-green" disabled>⬇️ Save Voice</button>
+            <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
+              📁 Upload Audio
+              <input id="customAudioInput" type="file" accept="audio/*" class="hidden" />
+            </label>
+          </div>
+          <div class="meter-bar-bg">
+            <div id="audioLevelFill" class="meter-bar-fill"></div>
+          </div>
+          <div class="mouth-status-row">
+            <span id="mouthStateLabel">Mouth: CLOSED (0%)</span>
+            <span>Vocal-Only RMS Sync</span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <a href="/dance.html" class="btn btn-sm btn-orange">💃 Dance</a>
+          <a href="/punch.html" class="btn btn-sm btn-pink">🥊 Punch</a>
+          <a href="/cricket.html" class="btn btn-sm btn-green">🏏 Cricket</a>
+          <a href="/superhero.html" class="btn btn-sm btn-purple">🦸 Hero</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/sing-controller.js"></script>
+</body>
+</html>

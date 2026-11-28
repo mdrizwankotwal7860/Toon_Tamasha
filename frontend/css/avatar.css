@@ -1,0 +1,145 @@
+/* TOON TAMASHA - Reusable Avatar Puppet & Export Controls */
+
+.stage-shell {
+  position: relative;
+  border: var(--border-comic);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-comic-lg);
+  overflow: hidden;
+  background: #120826;
+}
+
+.stage-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  display: block;
+  background: #160c2e;
+}
+
+.stage-overlay-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  gap: 8px;
+}
+
+.state-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(18, 8, 38, 0.84);
+  border: 2px solid var(--yellow);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.calibration-panel {
+  margin-top: 14px;
+  background: rgba(18, 8, 38, 0.55);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.calibration-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.outfit-row,
+.accessory-row,
+.state-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chip-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--bg-surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.chip-btn:hover {
+  transform: translateY(-1px);
+  background: var(--purple);
+}
+
+.chip-btn.active {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+/* Video Export Studio Bar */
+.export-card {
+  margin-top: 18px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(34, 211, 238, 0.16));
+  border: var(--border-comic);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-comic);
+  padding: 16px 18px;
+}
+
+.export-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.rec-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  color: #fecaca;
+  font-size: 0.88rem;
+}
+
+.rec-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulseRec 1s ease-in-out infinite;
+}
+
+@keyframes pulseRec {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.export-preview-box {
+  margin-top: 12px;
+  background: rgba(18, 8, 38, 0.72);
+  border: 2px solid var(--cyan);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.export-preview-video {
+  width: 100%;
+  max-height: 260px;
+  border-radius: var(--radius-sm);
+  background: #000;
+  margin-bottom: 10px;
+}
