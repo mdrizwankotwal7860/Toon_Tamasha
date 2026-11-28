@@ -1,0 +1,484 @@
+{
+  "songs": [
+    {
+      "id": "exam_wala_gaana",
+      "category": "EXAM WALA GAANA",
+      "title": "Exam Wala Gaana",
+      "description": "Kitab kholi toh neend, question dekha toh saans ruk gayi!",
+      "language": "Hinglish",
+      "musicStyle": "Bollywood Comedy",
+      "performanceMode": "bollywood_comedy",
+      "mood": "comedy",
+      "durationSec": 23.24,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/exam_wala_gaana_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/exam_wala_gaana.wav",
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/exam_wala_gaana_backing.wav",
+      "vocalAudio": null,
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/exam_wala_gaana_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/exam_wala_gaana_mix.wav",
+      "melodyCueAudio": "/assets/audio/songs/guides/exam_wala_gaana.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT Hindi + SciPy TD-PSOLA PoC — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.47,
+          "end": 5.77,
+          "text": "Kitab kholi, neend aa gayi — syllabus dekh ke aankh bhar aayi!",
+          "devanagari": "किताब खोली, नींद आ गई — सिलेबस देख के आँख भर आई!"
+        },
+        {
+          "start": 6.09,
+          "end": 11.51,
+          "text": "Question dekha, saans ruk gayi — pen bhi bola bhai tu rehne de!",
+          "devanagari": "क्वेश्चन देखा, सांस रुक गई — पेन भी बोला भाई तू रहने दे!"
+        },
+        {
+          "start": 11.95,
+          "end": 16.8,
+          "text": "Padhne baithe the raat bhar, Maggi kha ke so gaye hum...",
+          "devanagari": "पढ़ने बैठे थे रात भर, मैगी खा के सो गए हम..."
+        },
+        {
+          "start": 17.11,
+          "end": 22.31,
+          "text": "Subah hui toh yaad na raha — grace marks ke bharose hum!",
+          "devanagari": "सुबह हुई तो याद न रहा — ग्रेस मार्क्स के भरोसे हम!"
+        }
+      ],
+      "hasAiSynthVocal": true
+    },
+    {
+      "id": "attendance_anthem",
+      "category": "ATTENDANCE ANTHEM",
+      "title": "Attendance Anthem",
+      "description": "74.9% par latki zindagi aur proxy ka bharosa!",
+      "language": "Hinglish",
+      "musicStyle": "Funny Rap",
+      "performanceMode": "funny_rap",
+      "mood": "comedy",
+      "durationSec": 19.97,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/attendance_anthem_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/attendance_anthem.wav",
+      "vocalAudio": null,
+      "melodyCueAudio": "/assets/audio/songs/guides/attendance_anthem.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT + SciPy TD-PSOLA — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.51,
+          "end": 4.65,
+          "text": "Subah aath baje ka lecture — alarm bhi snooze ho gaya!",
+          "devanagari": "सुबह आठ बजे का लेक्चर — अलार्म भी स्नूज़ हो गया!"
+        },
+        {
+          "start": 5.08,
+          "end": 9.41,
+          "text": "74.9 percent pe poora future atak gaya!",
+          "devanagari": "74.9 परसेंट पे पूरा फ्यूचर अटक गया!"
+        },
+        {
+          "start": 9.91,
+          "end": 14.01,
+          "text": "Dost ko bola proxy laga de, teacher ne pakad liya!",
+          "devanagari": "दोस्त को बोला प्रॉक्सी लगा दे, टीचर ने पकड़ लिया!"
+        },
+        {
+          "start": 14.49,
+          "end": 18.95,
+          "text": "Medical certificate dhundo bhai, semester khatam ho gaya!",
+          "devanagari": "मेडिकल सर्टिफिकेट ढूँढो भाई, सेमेस्टर खत्म हो गया!"
+        }
+      ],
+      "hasAiSynthVocal": true,
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/attendance_anthem_backing.wav",
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/attendance_anthem_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/attendance_anthem_mix.wav"
+    },
+    {
+      "id": "mummy_ka_dar",
+      "category": "MUMMY KA DAR",
+      "title": "Mummy Ka Dar",
+      "description": "Wi-Fi slow ho sakta hai, Mummy ka radar kabhi nahi!",
+      "language": "Hindi",
+      "musicStyle": "Bollywood Comedy",
+      "performanceMode": "bollywood_comedy",
+      "mood": "comedy",
+      "durationSec": 20.91,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/mummy_ka_dar_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/mummy_ka_dar.wav",
+      "vocalAudio": null,
+      "melodyCueAudio": "/assets/audio/songs/guides/mummy_ka_dar.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT + SciPy TD-PSOLA — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.47,
+          "end": 4.67,
+          "text": "टिफ़िन भूल गए घर पे, फ़ोन पे तीन मिस्ड कॉल आ गए!",
+          "hinglish": "Tiffin bhool gaye ghar pe, phone pe teen missed call aa gaye!"
+        },
+        {
+          "start": 5.16,
+          "end": 9.62,
+          "text": "मम्मी की नज़र सीसीटीवी से भी ज़्यादा तेज़ है भाई!",
+          "hinglish": "Mummy ki nazar CCTV se bhi zyada tez hai bhai!"
+        },
+        {
+          "start": 10.08,
+          "end": 15.02,
+          "text": "कमरा साफ़ कर लो जल्दी, वरना उड़ती चप्पल आने वाली है...",
+          "hinglish": "Kamra saaf kar lo jaldi, warna flying chappal aane wali hai..."
+        },
+        {
+          "start": 15.47,
+          "end": 19.97,
+          "text": "सॉरी मम्मी, आज से सब्ज़ी भी बिना नखरे खा लूँगा!",
+          "hinglish": "Sorry Mummy, aaj se sabzi bhi bina nakhre kha lunga!"
+        }
+      ],
+      "hasAiSynthVocal": true,
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/mummy_ka_dar_backing.wav",
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/mummy_ka_dar_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/mummy_ka_dar_mix.wav"
+    },
+    {
+      "id": "paisa_kahan_gaya",
+      "category": "PAISA KAHAN GAYA",
+      "title": "Paisa Kahan Gaya",
+      "description": "1st tareekh ko Raja, 4th tareekh ko sirf ₹14 balance!",
+      "language": "Hindi",
+      "musicStyle": "Sad Comedy",
+      "performanceMode": "sad_comedy",
+      "mood": "sad",
+      "durationSec": 23.89,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/paisa_kahan_gaya_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/paisa_kahan_gaya.wav",
+      "vocalAudio": null,
+      "melodyCueAudio": "/assets/audio/songs/guides/paisa_kahan_gaya.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT + SciPy TD-PSOLA — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.83,
+          "end": 5.96,
+          "text": "पहली तारीख़ को जेब भरी थी — दोस्तों को पार्टी दे आया...",
+          "hinglish": "Pehli tareekh ko pocket full thi — doston ko party de aaya..."
+        },
+        {
+          "start": 6.67,
+          "end": 11.33,
+          "text": "चाय, समोसा, मोमोज़ में पूरा बजट बह गया!",
+          "hinglish": "Chai, samosa, momos mein poora budget beh gaya!"
+        },
+        {
+          "start": 11.67,
+          "end": 16.51,
+          "text": "यूपीआई देखा तो स्क्रीन पर बड़ा ज़ीरो चमक रहा...",
+          "hinglish": "UPI check kiya toh screen par bada zero chamak raha..."
+        },
+        {
+          "start": 17.08,
+          "end": 22.22,
+          "text": "अब दोस्त बोलते हैं 'भाई आज तू ट्रीट दे' — रोना आ रहा!",
+          "hinglish": "Ab dost bolte hain 'bhai aaj tu treat de' — rona aa raha!"
+        }
+      ],
+      "hasAiSynthVocal": true,
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/paisa_kahan_gaya_backing.wav",
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/paisa_kahan_gaya_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/paisa_kahan_gaya_mix.wav"
+    },
+    {
+      "id": "hostel_life",
+      "category": "HOSTEL LIFE",
+      "title": "Hostel Life",
+      "description": "Raat 2 baje Maggi party aur sabke kapde shared!",
+      "language": "Hinglish",
+      "musicStyle": "Desi Celebration",
+      "performanceMode": "desi_celebration",
+      "mood": "happy",
+      "durationSec": 17.71,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/hostel_life_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/hostel_life.wav",
+      "vocalAudio": null,
+      "melodyCueAudio": "/assets/audio/songs/guides/hostel_life.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT + SciPy TD-PSOLA — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.44,
+          "end": 3.93,
+          "text": "Kettle mein Maggi aur bucket mein thanda paani!",
+          "devanagari": "केटल में मैगी और बकेट में ठंडा पानी!"
+        },
+        {
+          "start": 4.41,
+          "end": 8.36,
+          "text": "Meri hoodie pehan ke ghoome poori hostel colony!",
+          "devanagari": "मेरी हुडी पहन के घूमे पूरी हॉस्टल कॉलोनी!"
+        },
+        {
+          "start": 8.82,
+          "end": 12.69,
+          "text": "Mess ka khana dekh ke aankh bhar aati hai yaar...",
+          "devanagari": "मेस का खाना देख के आँख भर आती है यार..."
+        },
+        {
+          "start": 13.02,
+          "end": 16.82,
+          "text": "Par doston ke saath har raat lagti hai tyohaar!",
+          "devanagari": "पर दोस्तों के साथ हर रात लगती है त्योहार!"
+        }
+      ],
+      "hasAiSynthVocal": true,
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/hostel_life_backing.wav",
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/hostel_life_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/hostel_life_mix.wav"
+    },
+    {
+      "id": "breakup_comedy",
+      "category": "BREAKUP COMEDY",
+      "title": "Breakup Comedy",
+      "description": "Usne kaha 'you deserve better' aur friend-zone kar diya!",
+      "language": "Hindi",
+      "musicStyle": "Sad Comedy",
+      "performanceMode": "sad_comedy",
+      "mood": "sad",
+      "durationSec": 23.06,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/breakup_comedy_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/breakup_comedy.wav",
+      "vocalAudio": null,
+      "melodyCueAudio": "/assets/audio/songs/guides/breakup_comedy.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT + SciPy TD-PSOLA — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.83,
+          "end": 5.6,
+          "text": "भेजी थी शायरी लिख कर — उसने सिर्फ़ 'हम्म' जवाब दिया!",
+          "hinglish": "Bheji thi shayari likh kar — usne sirf 'Hmm' reply diya!"
+        },
+        {
+          "start": 6.25,
+          "end": 10.29,
+          "text": "बोली 'तू भाई जैसा है' — दिल मेरा म्यूट हो गया!",
+          "hinglish": "Boli 'tu bhai jaisa hai' — dil mera mute ho gaya!"
+        },
+        {
+          "start": 10.83,
+          "end": 14.91,
+          "text": "सैड गाने लगा के मैं आलू भुजिया खा रहा हूँ...",
+          "hinglish": "Sad gaane laga ke main aloo bhujia khaa raha hoon..."
+        },
+        {
+          "start": 15.42,
+          "end": 21.39,
+          "text": "दर्द बहुत है दोस्त, पर समोसे में एक्स्ट्रा चटनी ले रहा हूँ!",
+          "hinglish": "Dard bahut hai dost, par samose mein extra chutney le raha hoon!"
+        }
+      ],
+      "hasAiSynthVocal": true,
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/breakup_comedy_backing.wav",
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/breakup_comedy_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/breakup_comedy_mix.wav"
+    },
+    {
+      "id": "single_life_anthem",
+      "category": "SINGLE LIFE",
+      "title": "Single Life",
+      "description": "Zero tension, poora pizza khud ka aur full neend!",
+      "language": "Hinglish",
+      "musicStyle": "Desi Celebration",
+      "performanceMode": "desi_celebration",
+      "mood": "happy",
+      "durationSec": 19.39,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/single_life_anthem_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/single_life_anthem.wav",
+      "vocalAudio": null,
+      "melodyCueAudio": "/assets/audio/songs/guides/single_life_anthem.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT + SciPy TD-PSOLA — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.44,
+          "end": 4.68,
+          "text": "No good morning text, no baby shona ka drama!",
+          "devanagari": "नो गुड मॉर्निंग टेक्स्ट, नो बेबी शोना का ड्रामा!"
+        },
+        {
+          "start": 5.07,
+          "end": 9.24,
+          "text": "Poora medium pizza akele khane ka alag hi maza hai!",
+          "devanagari": "पूरा मीडियम पिज़्ज़ा अकेले खाने का अलग ही मज़ा है!"
+        },
+        {
+          "start": 9.71,
+          "end": 13.77,
+          "text": "Valentine pe so jaao, paisa bank mein bacha rehta hai...",
+          "devanagari": "वैलेंटाइन पे सो जाओ, पैसा बैंक में बचा रहता है..."
+        },
+        {
+          "start": 14.12,
+          "end": 18.5,
+          "text": "Single life zindabad — apna cartoon mast rehta hai!",
+          "devanagari": "सिंगल लाइफ ज़िंदाबाद — अपना कार्टून मस्त रहता है!"
+        }
+      ],
+      "hasAiSynthVocal": true,
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/single_life_anthem_backing.wav",
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/single_life_anthem_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/single_life_anthem_mix.wav"
+    },
+    {
+      "id": "chai_lover",
+      "category": "CHAI LOVER",
+      "title": "Chai Lover",
+      "description": "Duniya jaye bhaad mein, pehle ek garam cutting chai!",
+      "language": "Hinglish",
+      "musicStyle": "Romantic Comedy",
+      "performanceMode": "romantic_comedy",
+      "mood": "happy",
+      "durationSec": 19.47,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/chai_lover_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/chai_lover.wav",
+      "vocalAudio": null,
+      "melodyCueAudio": "/assets/audio/songs/guides/chai_lover.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT + SciPy TD-PSOLA — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.49,
+          "end": 4.53,
+          "text": "Baarish ki boondein aur tapri ki garam adrak chai...",
+          "devanagari": "बारिश की बूँदें और टपरी की गरम अदरक चाय..."
+        },
+        {
+          "start": 4.92,
+          "end": 9.15,
+          "text": "Ek ghoont peete hi saari duniya lagti hai high!",
+          "devanagari": "एक घूँट पीते ही सारी दुनिया लगती है हाई!"
+        },
+        {
+          "start": 9.59,
+          "end": 14.19,
+          "text": "Biscuit dubo ke gir gaya cup mein — heartbreak ho gaya...",
+          "devanagari": "बिस्कुट डुबो के गिर गया कप में — हार्टब्रेक हो गया..."
+        },
+        {
+          "start": 14.51,
+          "end": 18.49,
+          "text": "Chammach lao jaldi, mera pyaar doob raha bhaiya!",
+          "devanagari": "चम्मच लाओ जल्दी, मेरा प्यार डूब रहा भैया!"
+        }
+      ],
+      "hasAiSynthVocal": true,
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/chai_lover_backing.wav",
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/chai_lover_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/chai_lover_mix.wav"
+    },
+    {
+      "id": "assignment_pending",
+      "category": "ASSIGNMENT PENDING",
+      "title": "Assignment Pending",
+      "description": "Subah 9 AM deadline aur night 11:59 PM shuru hua!",
+      "language": "Kannada-Hindi Mix",
+      "musicStyle": "Kannada-Hindi Mix Rap",
+      "performanceMode": "kannada_hindi_mix",
+      "mood": "comedy",
+      "durationSec": 19.6,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/assignment_pending_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/assignment_pending.wav",
+      "vocalAudio": null,
+      "melodyCueAudio": "/assets/audio/songs/guides/assignment_pending.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT + SciPy TD-PSOLA — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.44,
+          "end": 4.22,
+          "text": "Deadline aaytu macha, file innu empty ide!",
+          "devanagari": "डेडलाइन आय्तु मच्चा, फ़ाइल इन्नु एम्प्टी इदे!"
+        },
+        {
+          "start": 4.63,
+          "end": 9.29,
+          "text": "Dost ko bola PDF bhej de — bas font badal diya maine!",
+          "devanagari": "दोस्त को बोला पीडीएफ भेज दे — बस फ़ॉन्ट बदल दिया मैंने!"
+        },
+        {
+          "start": 9.71,
+          "end": 13.63,
+          "text": "Sir bole 'original likho' — yaar coffee double karo!",
+          "devanagari": "सर बोले 'ओरिजिनल लिखो' — यार कॉफ़ी डबल करो!"
+        },
+        {
+          "start": 14.12,
+          "end": 18.72,
+          "text": "Ctrl+C, Ctrl+V zindabad — submission done guru!",
+          "devanagari": "Ctrl+C, Ctrl+V ज़िंदाबाद — सबमिशन डन गुरु!"
+        }
+      ],
+      "hasAiSynthVocal": true,
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/assignment_pending_backing.wav",
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/assignment_pending_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/assignment_pending_mix.wav"
+    },
+    {
+      "id": "wifi_love",
+      "category": "WI-FI LOVE",
+      "title": "Wi-Fi Love",
+      "description": "True romance is 5 full Wi-Fi bars without buffering!",
+      "language": "English",
+      "musicStyle": "Romantic Comedy",
+      "performanceMode": "romantic_comedy",
+      "mood": "happy",
+      "durationSec": 18.06,
+      "hasRealVocal": false,
+      "recordingStatus": "unrecorded",
+      "audio": "/assets/audio/songs/ai_synth/wifi_love_mix.wav",
+      "backingAudio": "/assets/audio/songs/backing/wifi_love.wav",
+      "vocalAudio": null,
+      "melodyCueAudio": "/assets/audio/songs/guides/wifi_love.wav",
+      "audioMode": "AI-SYNTHESIZED SINGING (WinRT + SciPy TD-PSOLA — Not Human Singing)",
+      "lyrics": [
+        {
+          "start": 0.49,
+          "end": 4.5,
+          "text": "When the router blinks green, my cartoon heart starts to sing...",
+          "devanagari": "When the router blinks green, my cartoon heart starts to sing..."
+        },
+        {
+          "start": 4.92,
+          "end": 8.88,
+          "text": "Buffering at 99% is the cruelest kind of thing!",
+          "devanagari": "Buffering at 99% is the cruelest kind of thing!"
+        },
+        {
+          "start": 9.34,
+          "end": 12.83,
+          "text": "Oh Wi-Fi darling, never disconnect at midnight again...",
+          "devanagari": "Oh Wi-Fi darling, never disconnect at midnight again..."
+        },
+        {
+          "start": 13.28,
+          "end": 17.07,
+          "text": "Five bars of pure romance — we're streaming till the end!",
+          "devanagari": "Five bars of pure romance — we're streaming till the end!"
+        }
+      ],
+      "hasAiSynthVocal": true,
+      "synthBackingAudio": "/assets/audio/songs/ai_synth/wifi_love_backing.wav",
+      "synthVocalAudio": "/assets/audio/songs/ai_synth/wifi_love_vocal.wav",
+      "synthMixAudio": "/assets/audio/songs/ai_synth/wifi_love_mix.wav"
+    }
+  ]
+}
